@@ -1,28 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ezScales: piano scales, chords and songs for iPad</title>
-<meta name="description" content="Learn piano scales, chords and progressions on iPad, then build songs with them.">
-<link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ezScales · Piano scales, chords and songs for iPad</title>
+  <meta name="description" content="Learn piano scales, hear how chords fit together and write songs on iPad. Explore eight screens from ezScales.">
+  <meta property="og:image" content="https://wcmcloud.github.io/ezscales-app/chords.jpg">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="home.css">
+  <script src="gallery.js" defer></script>
 </head>
 <body>
-<header><a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36">ezScales</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></header>
-<main>
-<h1>Piano scales, chords and songs</h1>
-<p class="lead">Pick a key, see it on a big playable keyboard, and turn what you learn into a song of your own.</p>
-<img class="shot" src="chords.jpg" width="1600" height="1200" alt="The Chords screen in C major, with A minor selected and its three notes lit on the keyboard">
-<ul>
-<li>22 scales with finger numbers for either hand</li>
-<li>Every chord in the key, with inversions</li>
-<li>Progressions with notes on why they work</li>
-<li>A song builder with rhythms, drum patterns and 261 instrument sounds</li>
-<li>No account, no ads and no data collected</li>
-</ul>
-<p>ezScales is free and made for iPad. It’s coming to the App Store.</p>
-</main>
-<footer>© 2026 Christos Christodoulidis</footer>
+  <div class="sky">
+    <header>
+      <a class="brand" href="./"><img src="icon.png" width="44" height="44" alt="">ezScales</a>
+      <nav><a href="#screenshots">Screenshots</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+    </header>
+    <svg class="staff" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <path id="line" d="M-30 20 C230 230 430 125 670 60 S1100 250 1480 10"/>
+        <g id="note" fill="currentColor">
+          <ellipse rx="12" ry="8" transform="rotate(-22)"/>
+          <rect x="8" y="-48" width="4" height="47" rx="2"/>
+        </g>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.4" opacity=".38">
+        <use href="#line"/><use href="#line" y="16"/><use href="#line" y="32"/><use href="#line" y="48"/><use href="#line" y="64"/>
+      </g>
+      <use href="#note" transform="translate(69 119) rotate(23)"/>
+      <g transform="translate(283 180) rotate(-7)"><use href="#note"/><use href="#note" x="40" y="-7"/><path d="M9 -48 L52 -55 V-44 L9 -37Z" fill="currentColor"/></g>
+      <use href="#note" transform="translate(512 148) rotate(-16)"/>
+      <use href="#note" transform="translate(1380 115) rotate(-12)"/>
+    </svg>
+    <section class="hero" aria-label="ezScales for iPad">
+      <div class="intro">
+        <div class="platform"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="1.5" width="22" height="17" rx="3"/><path d="M9 15.5h6" stroke-linecap="round"/></svg> Free for iPad</div>
+        <h1>From scales<br>to <em>songs.</em></h1>
+        <p>Pick a key and play its chords on the piano. Hear how they fit together. Then turn them into a song of your own.</p>
+        <a class="action" href="#screenshots">Explore screenshots <span aria-hidden="true">↓</span></a>
+        <small>Coming soon to the App Store</small>
+      </div>
+      <div class="preview" role="group" aria-label="App preview">
+        <a class="tablet" href="screens/chords.webp" aria-label="Enlarge current screenshot">
+          <img src="screens/chords.webp" width="2000" height="1500" alt="A minor selected in C major with A, C and E highlighted on the piano" fetchpriority="high">
+        </a>
+        <div class="controls" hidden>
+          <button aria-label="Previous screenshot" data-step="-1">‹</button>
+          <div class="dots"></div>
+          <button aria-label="Next screenshot" data-step="1">›</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <main id="screenshots">
+    <div class="heading">
+      <h2>Inside ezScales</h2>
+      <div class="filters" role="group" aria-label="Filter screenshots" hidden>
+        <button aria-pressed="true">All</button><button aria-pressed="false">Learn</button><button aria-pressed="false">Compose</button>
+      </div>
+    </div>
+    <div class="grid">
+      <article data-category="Learn">
+        <a href="screens/scale.webp"><img loading="lazy" src="screens/scale.webp" width="2000" height="1500" alt="C major with right-hand finger numbers and practice tips"></a>
+        <h3>Scales</h3>
+        <p>Choose from 22 scales. Follow the finger numbers for either hand and play the notes on screen.</p>
+      </article>
+      <article data-category="Learn">
+        <a href="screens/chords.webp"><img loading="lazy" src="screens/chords.webp" width="2000" height="1500" alt="A minor selected in C major with A, C and E highlighted on the piano"></a>
+        <h3>Chords</h3>
+        <p>Slide across the chords in a key to hear each one. Try an inversion and watch the notes move.</p>
+      </article>
+      <article data-category="Learn">
+        <a href="screens/progressions.webp"><img loading="lazy" src="screens/progressions.webp" width="2000" height="1500" alt="A jazz ii–V–I progression in C major"></a>
+        <h3>Progressions</h3>
+        <p>Loop a pop, blues or jazz progression at your own tempo and learn why the changes work.</p>
+      </article>
+      <article data-category="Learn">
+        <a href="screens/circle-of-fifths.webp"><img loading="lazy" src="screens/circle-of-fifths.webp" width="2000" height="1500" alt="C major and its relative minor on the circle of fifths"></a>
+        <h3>Circle of fifths</h3>
+        <p>Tap a new key to see which chords it shares with its neighbours.</p>
+      </article>
+      <article data-category="Compose">
+        <a href="screens/song.webp"><img loading="lazy" src="screens/song.webp" width="2000" height="1500" alt="Verse and chorus of Evening Light arranged in bars"></a>
+        <h3>My Songs</h3>
+        <p>Build a verse, chorus or bridge. Drag chords into place and copy them between sections.</p>
+      </article>
+      <article data-category="Compose">
+        <a href="screens/rhythm-editor.webp"><img loading="lazy" src="screens/rhythm-editor.webp" width="2000" height="1500" alt="Blue steps marking the beats of an A minor chord"></a>
+        <h3>Rhythm editor</h3>
+        <p>Tap the grid to decide when a chord plays. Try eighth notes, sixteenths or triplets.</p>
+      </article>
+      <article data-category="Compose">
+        <a href="screens/drums.webp"><img loading="lazy" src="screens/drums.webp" width="2000" height="1500" alt="Drum pattern previews for disco, house, hip-hop and reggae"></a>
+        <h3>Drum patterns</h3>
+        <p>Play along with a click or pick a drum pattern, from bossa nova to funk.</p>
+      </article>
+      <article data-category="Compose">
+        <a href="screens/song-studio.webp"><img loading="lazy" src="screens/song-studio.webp" width="2000" height="1500" alt="Evening Light in the dark Studio theme"></a>
+        <h3>Sounds and themes</h3>
+        <p>Hear your song on piano, strings or synths. Choose from 261 sounds and eight light and dark themes.</p>
+      </article>
+    </div>
+    <aside><h2>Your songs stay on your iPad.</h2><p>No account, no ads and no data collected.</p></aside>
+  </main>
+  <footer>© 2026 Christos Christodoulidis <a href="support.html">Support</a><a href="privacy.html">Privacy</a></footer>
+  <dialog aria-label="Screenshot viewer">
+    <button class="close" aria-label="Close">×</button>
+    <img alt="">
+    <div class="controls">
+      <button aria-label="Previous screenshot" data-step="-1">‹</button>
+      <strong aria-live="polite"></strong>
+      <button aria-label="Next screenshot" data-step="1">›</button>
+    </div>
+  </dialog>
 </body>
 </html>
