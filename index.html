@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ezScales · Piano scales, chords and songs for iPad</title>
-  <meta name="description" content="Learn piano scales, hear how chords fit together and write songs on iPad. Explore eight screens from ezScales.">
-  <meta property="og:image" content="https://wcmcloud.github.io/ezscales-app/chords.jpg">
+  <meta name="description" content="Learn piano scales, identify chords, build progressions and write songs on iPad with ezScales.">
+  <meta property="og:image" content="https://wcmcloud.github.io/ezscales-app/explore-preview.jpg">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="home.css">
   <script src="gallery.js" defer></script>
@@ -36,13 +36,13 @@
       <div class="intro">
         <div class="platform"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="1.5" width="22" height="17" rx="3"/><path d="M9 15.5h6" stroke-linecap="round"/></svg> Free for iPad</div>
         <h1>From scales<br>to <em>songs.</em></h1>
-        <p>Pick a key and play its chords on the piano. Hear how they fit together. Then turn them into a song of your own.</p>
+        <p>Learn scales and chords on the piano. In Explore, play notes to identify a chord and find what fits next. Then turn your progression into a song.</p>
         <a class="action" href="#screenshots">Explore screenshots <span aria-hidden="true">↓</span></a>
         <small>Coming soon to the App Store</small>
       </div>
       <div class="preview" role="group" aria-label="App preview">
-        <a class="tablet" href="screens/chords.webp" aria-label="Enlarge current screenshot">
-          <img src="screens/chords.webp" width="2000" height="1500" alt="A minor selected in C major with A, C and E highlighted on the piano" fetchpriority="high">
+        <a class="tablet" href="screens/explore.webp" aria-label="Enlarge current screenshot">
+          <img src="screens/explore.webp" width="1800" height="1350" alt="An A minor chord, compatible scales and a four-chord progression in Explore" fetchpriority="high">
         </a>
         <div class="controls" hidden>
           <button aria-label="Previous screenshot" data-step="-1">‹</button>
@@ -56,49 +56,156 @@
     <div class="heading">
       <h2>Inside ezScales</h2>
       <div class="filters" role="group" aria-label="Filter screenshots" hidden>
-        <button aria-pressed="true">All</button><button aria-pressed="false">Learn</button><button aria-pressed="false">Compose</button>
+        <button aria-pressed="true">All</button>
+        <button aria-pressed="false">Explore</button>
+        <button aria-pressed="false">Learn</button>
+        <button aria-pressed="false">Compose</button>
+        <button aria-pressed="false">Set up</button>
       </div>
     </div>
     <div class="grid">
-      <article data-category="Learn">
-        <a href="screens/scale.webp"><img loading="lazy" src="screens/scale.webp" width="2000" height="1500" alt="C major with right-hand finger numbers and practice tips"></a>
+      <article data-category="Explore" data-featured>
+        <a href="screens/explore.webp"><img loading="lazy" src="screens/explore.webp" width="1800" height="1350" alt="An A minor chord, compatible scales and a four-chord progression in Explore"></a>
+        <h3>Explore</h3>
+        <p>Play notes to identify a chord, see which scales fit and build a progression from suggested next chords.</p>
+      </article>
+      <article data-category="Learn" data-featured>
+        <a href="screens/scale.webp"><img loading="lazy" src="screens/scale.webp" width="1800" height="1350" alt="C major with right-hand fingering and practice tips"></a>
         <h3>Scales</h3>
         <p>Choose from 22 scales. Follow the finger numbers for either hand and play the notes on screen.</p>
       </article>
-      <article data-category="Learn">
-        <a href="screens/chords.webp"><img loading="lazy" src="screens/chords.webp" width="2000" height="1500" alt="A minor selected in C major with A, C and E highlighted on the piano"></a>
+      <article data-category="Learn" data-featured>
+        <a href="screens/chords.webp"><img loading="lazy" src="screens/chords.webp" width="1800" height="1350" alt="G major selected among the seven chords in C major"></a>
         <h3>Chords</h3>
-        <p>Slide across the chords in a key to hear each one. Try an inversion and watch the notes move.</p>
+        <p>Hear each chord in a key. Try an inversion and watch the notes move on the keyboard.</p>
       </article>
-      <article data-category="Learn">
-        <a href="screens/progressions.webp"><img loading="lazy" src="screens/progressions.webp" width="2000" height="1500" alt="A jazz ii–V–I progression in C major"></a>
+      <article data-category="Learn" data-featured>
+        <a href="screens/progressions.webp"><img loading="lazy" src="screens/progressions.webp" width="1800" height="1350" alt="The Pop progression in C major with its third bar selected"></a>
         <h3>Progressions</h3>
         <p>Loop a pop, blues or jazz progression at your own tempo and learn why the changes work.</p>
       </article>
-      <article data-category="Learn">
-        <a href="screens/circle-of-fifths.webp"><img loading="lazy" src="screens/circle-of-fifths.webp" width="2000" height="1500" alt="C major and its relative minor on the circle of fifths"></a>
+      <article data-category="Learn" data-featured>
+        <a href="screens/circle-of-fifths.webp"><img loading="lazy" src="screens/circle-of-fifths.webp" width="1800" height="1350" alt="C major and A minor on the circle of fifths with their chords to the right"></a>
         <h3>Circle of fifths</h3>
-        <p>Tap a new key to see which chords it shares with its neighbours.</p>
+        <p>Tap a key to see which chords it shares with its neighbours.</p>
       </article>
-      <article data-category="Compose">
-        <a href="screens/song.webp"><img loading="lazy" src="screens/song.webp" width="2000" height="1500" alt="Verse and chorus of Evening Light arranged in bars"></a>
-        <h3>My Songs</h3>
-        <p>Build a verse, chorus or bridge. Drag chords into place and copy them between sections.</p>
+      <article data-category="Compose" data-featured>
+        <a href="screens/song.webp"><img loading="lazy" src="screens/song.webp" width="1800" height="1350" alt="A four-bar verse with the first chord selected and its controls visible"></a>
+        <h3>Song composer</h3>
+        <p>Build a verse, chorus or bridge. Arrange chords and adjust their inversions, octaves and lengths.</p>
       </article>
-      <article data-category="Compose">
-        <a href="screens/rhythm-editor.webp"><img loading="lazy" src="screens/rhythm-editor.webp" width="2000" height="1500" alt="Blue steps marking the beats of an A minor chord"></a>
+      <article data-category="Compose" data-featured>
+        <a href="screens/rhythm-editor.webp"><img loading="lazy" src="screens/rhythm-editor.webp" width="1800" height="1350" alt="Blue steps marking a custom rhythm on a four-beat grid"></a>
         <h3>Rhythm editor</h3>
         <p>Tap the grid to decide when a chord plays. Try eighth notes, sixteenths or triplets.</p>
       </article>
-      <article data-category="Compose">
-        <a href="screens/drums.webp"><img loading="lazy" src="screens/drums.webp" width="2000" height="1500" alt="Drum pattern previews for disco, house, hip-hop and reggae"></a>
+      <article data-category="Compose" data-featured>
+        <a href="screens/drums.webp"><img loading="lazy" src="screens/drums.webp" width="1800" height="1350" alt="Drum presets for rock, pop and house in the pattern browser"></a>
         <h3>Drum patterns</h3>
-        <p>Play along with a click or pick a drum pattern, from bossa nova to funk.</p>
+        <p>Play along with a click or pick a drum groove for practice and songwriting.</p>
+      </article>
+      <article data-category="Set up" data-featured>
+        <a href="screens/sounds.webp"><img loading="lazy" src="screens/sounds.webp" width="1800" height="1350" alt="The instrument picker with Grand Piano selected"></a>
+        <h3>Instrument sounds</h3>
+        <p>Switch between piano, strings and synths. Pin your favourite instruments for quick access.</p>
+      </article>
+      <article data-category="Set up" data-featured>
+        <a href="screens/midnight.webp"><img loading="lazy" src="screens/midnight.webp" width="1800" height="1350" alt="The Chords screen in Midnight with G major selected"></a>
+        <h3>Midnight theme</h3>
+        <p>Choose from eight light and dark themes, including Midnight.</p>
+      </article>
+      <article data-category="Explore">
+        <a href="screens/explore-starter.webp"><img loading="lazy" src="screens/explore-starter.webp" width="1800" height="1350" alt="Explore before any notes have been played, with a Try C major button"></a>
+        <h3>Try a starter chord</h3>
+      </article>
+      <article data-category="Explore">
+        <a href="screens/explore-chord-match.webp"><img loading="lazy" src="screens/explore-chord-match.webp" width="1800" height="1350" alt="C, E and G highlighted on the piano with C major and other matching scales"></a>
+        <h3>Match chords and scales</h3>
+      </article>
+      <article data-category="Explore">
+        <a href="screens/explore-add-to-song.webp"><img loading="lazy" src="screens/explore-add-to-song.webp" width="1800" height="1350" alt="Add to Song sheet showing a progression built in Explore"></a>
+        <h3>Add a progression to a song</h3>
+      </article>
+      <article data-category="Explore">
+        <a href="screens/explore-no-keyboard.webp"><img loading="lazy" src="screens/explore-no-keyboard.webp" width="1800" height="1350" alt="Explore progression and suggestions with the keyboard hidden"></a>
+        <h3>Explore with the keyboard hidden</h3>
+      </article>
+      <article data-category="Learn">
+        <a href="screens/scale-guide.webp"><img loading="lazy" src="screens/scale-guide.webp" width="1800" height="1350" alt="C major with left-hand fingering and practice notes"></a>
+        <h3>Scale practice guide</h3>
+      </article>
+      <article data-category="Learn">
+        <a href="screens/scale-menu.webp"><img loading="lazy" src="screens/scale-menu.webp" width="1800" height="1350" alt="Scale menu with major, minor and other modes"></a>
+        <h3>Scales and modes</h3>
+      </article>
+      <article data-category="Learn">
+        <a href="screens/key-picker.webp"><img loading="lazy" src="screens/key-picker.webp" width="1800" height="1350" alt="Circular key picker with C selected"></a>
+        <h3>Key picker</h3>
+      </article>
+      <article data-category="Learn">
+        <a href="screens/progression-theory.webp"><img loading="lazy" src="screens/progression-theory.webp" width="1800" height="1350" alt="Pop progression with theory and practice cards above the short keyboard"></a>
+        <h3>Progression theory</h3>
+      </article>
+      <article data-category="Learn">
+        <a href="screens/progression-generator.webp"><img loading="lazy" src="screens/progression-generator.webp" width="1800" height="1350" alt="A generated four-bar progression with style and length controls"></a>
+        <h3>Progression generator</h3>
+        <p>Choose a style and bar count to generate a new progression.</p>
+      </article>
+      <article data-category="Learn">
+        <a href="screens/chord-symbols.webp"><img loading="lazy" src="screens/chord-symbols.webp" width="1800" height="1350" alt="Reference sheet explaining chord symbols and examples"></a>
+        <h3>Chord symbol reference</h3>
       </article>
       <article data-category="Compose">
-        <a href="screens/song-studio.webp"><img loading="lazy" src="screens/song-studio.webp" width="2000" height="1500" alt="Evening Light in the dark Studio theme"></a>
-        <h3>Sounds and themes</h3>
-        <p>Hear your song on piano, strings or synths. Choose from 261 sounds and eight light and dark themes.</p>
+        <a href="screens/my-songs.webp"><img loading="lazy" src="screens/my-songs.webp" width="1800" height="1350" alt="My Songs with a saved four-bar song"></a>
+        <h3>My Songs library</h3>
+      </article>
+      <article data-category="Compose">
+        <a href="screens/first-song.webp"><img loading="lazy" src="screens/first-song.webp" width="1800" height="1350" alt="The empty My Songs library with a New Song button"></a>
+        <h3>Create your first song</h3>
+      </article>
+      <article data-category="Compose">
+        <a href="screens/song-scale.webp"><img loading="lazy" src="screens/song-scale.webp" width="1800" height="1350" alt="Verse scale picker with options to follow the song key or choose a custom scale"></a>
+        <h3>Section scales</h3>
+      </article>
+      <article data-category="Compose">
+        <a href="screens/add-chords.webp"><img loading="lazy" src="screens/add-chords.webp" width="1800" height="1350" alt="Chord picker grouped into suggested and available chords"></a>
+        <h3>Add chords to a section</h3>
+      </article>
+      <article data-category="Compose">
+        <a href="screens/add-progression.webp"><img loading="lazy" src="screens/add-progression.webp" width="1800" height="1350" alt="Progression picker showing four-bar presets and chord previews"></a>
+        <h3>Add a preset progression</h3>
+      </article>
+      <article data-category="Compose">
+        <a href="screens/edit-progression.webp"><img loading="lazy" src="screens/edit-progression.webp" width="1800" height="1350" alt="Edit Progression sheet with a row for each chord"></a>
+        <h3>Edit a progression</h3>
+      </article>
+      <article data-category="Compose">
+        <a href="screens/chord-variants.webp"><img loading="lazy" src="screens/chord-variants.webp" width="1800" height="1350" alt="Chord variant picker with a circular selector for C"></a>
+        <h3>Chord variants</h3>
+      </article>
+      <article data-category="Compose">
+        <a href="screens/song-tempo.webp"><img loading="lazy" src="screens/song-tempo.webp" width="1800" height="1350" alt="Song controls for tempo, meter and voicing"></a>
+        <h3>Tempo, time signature and voicing</h3>
+      </article>
+      <article data-category="Compose">
+        <a href="screens/song-rhythms.webp"><img loading="lazy" src="screens/song-rhythms.webp" width="1800" height="1350" alt="Chord rhythms including held notes, repeated strikes and driving eighths"></a>
+        <h3>Rhythm presets</h3>
+      </article>
+      <article data-category="Compose">
+        <a href="screens/metronome.webp"><img loading="lazy" src="screens/metronome.webp" width="1800" height="1350" alt="Metronome options showing Pop beat, the drum kit and balance sliders"></a>
+        <h3>Metronome and drum kit</h3>
+      </article>
+      <article data-category="Set up">
+        <a href="screens/settings.webp"><img loading="lazy" src="screens/settings.webp" width="1800" height="1350" alt="Settings panel with note names, solfège and fingering options"></a>
+        <h3>Note labels and settings</h3>
+      </article>
+      <article data-category="Set up">
+        <a href="screens/short-keyboard.webp"><img loading="lazy" src="screens/short-keyboard.webp" width="1800" height="1350" alt="C major with the piano keyboard collapsed to a short strip"></a>
+        <h3>Short keyboard</h3>
+      </article>
+      <article data-category="Set up">
+        <a href="screens/hidden-keyboard.webp"><img loading="lazy" src="screens/hidden-keyboard.webp" width="1800" height="1350" alt="C major scale and its three guide cards with the keyboard hidden"></a>
+        <h3>Hidden keyboard</h3>
       </article>
     </div>
     <aside><h2>Your songs stay on your iPad.</h2><p>No account, no ads and no data collected.</p></aside>

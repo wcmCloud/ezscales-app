@@ -1,9 +1,10 @@
-const cards = [...document.querySelectorAll('article')];
+const cards = [...document.querySelectorAll('.grid article')];
+const featured = cards.filter(card => card.hasAttribute('data-featured'));
 const preview = document.querySelector('.preview');
 const tablet = preview.querySelector('a');
 const dialog = document.querySelector('dialog');
 const filters = document.querySelector('.filters');
-let current = 1;
+let current = cards.indexOf(featured[0]);
 let enlarged;
 let visible = cards;
 
@@ -19,20 +20,20 @@ function show(index, full = false) {
   } else {
     current = index;
     tablet.href = source.src;
-    dots.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+    dots.forEach((button, i) => button.setAttribute('aria-pressed', featured[i] === card));
   }
 }
 
 function move(step, full) {
-  const list = full ? visible : cards;
+  const list = full ? visible : featured;
   const start = list.indexOf(cards[full ? enlarged : current]);
   show(cards.indexOf(list[(start + step + list.length) % list.length]), full);
 }
 
-const dots = cards.map((card, i) => {
+const dots = featured.map(card => {
   const button = document.createElement('button');
   button.setAttribute('aria-label', card.querySelector('h3').textContent);
-  button.onclick = () => show(i);
+  button.onclick = () => show(cards.indexOf(card));
   preview.querySelector('.dots').append(button);
   return button;
 });
@@ -41,7 +42,7 @@ for (const link of [tablet, ...document.querySelectorAll('article a')]) {
   link.onclick = event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
-    visible = link === tablet ? cards : cards.filter(card => !card.hidden);
+    visible = link === tablet ? featured : cards.filter(card => !card.hidden);
     show(link === tablet ? current : cards.indexOf(link.closest('article')), true);
     dialog.showModal();
   };

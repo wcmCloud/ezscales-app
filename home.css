@@ -39,7 +39,7 @@ small { display:block; color:var(--soft); font-size:14px }
 main { padding-top:64px }
 h2 { font-size:clamp(32px,3.3vw,48px); letter-spacing:-.05em; line-height:1.15 }
 .heading { margin-bottom:34px; gap:20px; flex-wrap:wrap }
-.filters { padding:5px; border-radius:32px; background:#edf2fc }
+.filters { padding:5px; border-radius:24px; background:#edf2fc; flex-wrap:wrap; justify-content:center }
 .filters button { padding:8px 21px; border-radius:25px; font-weight:550; color:var(--soft) }
 .filters button[aria-pressed=true] { background:white; color:var(--blue); box-shadow:0 2px 6px #19305a19 }
 .grid { display:grid; grid-template-columns:1fr 1fr; gap:48px 3.5% }
@@ -85,7 +85,7 @@ body:has(dialog[open]) { overflow:hidden }
 @media(max-width:540px) {
   nav a:first-child { display:none }
   .heading { justify-content:center }
-  .filters button { padding:8px 16px }
-  .dots button { width:19px }
+  .filters button { padding:8px 10px }
+  .dots button { width:clamp(15px,5vw,19px) }
   .controls { gap:8px }
 }
