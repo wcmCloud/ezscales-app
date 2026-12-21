@@ -7,45 +7,39 @@
   <meta name="description" content="Learn piano scales, identify chords, build progressions and write songs on iPad with ezScales.">
   <meta property="og:image" content="https://wcmcloud.github.io/ezscales-app/explore-preview.jpg">
   <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home.css">
   <script src="gallery.js" defer></script>
 </head>
 <body>
-  <div class="sky">
-    <header>
-      <a class="brand" href="./"><img src="icon.png" width="44" height="44" alt="">ezScales</a>
-      <nav><a href="#screenshots">Features</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  <div class="masthead">
+    <header class="site-header wrap">
+      <a class="brand" href="./"><img src="icon.png" width="68" height="68" alt="">ezScales</a>
+      <nav aria-label="Main navigation">
+        <a href="#screenshots">Features</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
     </header>
-    <svg class="staff" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <path id="line" d="M-30 20 C230 230 430 125 670 60 S1100 250 1480 10"/>
-        <g id="note" fill="currentColor">
-          <ellipse rx="12" ry="8" transform="rotate(-22)"/>
-          <rect x="8" y="-48" width="4" height="47" rx="2"/>
-        </g>
-      </defs>
-      <g fill="none" stroke="currentColor" stroke-width="1.4" opacity=".38">
-        <use href="#line"/><use href="#line" y="16"/><use href="#line" y="32"/><use href="#line" y="48"/><use href="#line" y="64"/>
-      </g>
-      <use href="#note" transform="translate(69 119) rotate(23)"/>
-      <g transform="translate(283 180) rotate(-7)"><use href="#note"/><use href="#note" x="40" y="-7"/><path d="M9 -48 L52 -55 V-44 L9 -37Z" fill="currentColor"/></g>
-      <use href="#note" transform="translate(512 148) rotate(-16)"/>
-      <use href="#note" transform="translate(1380 115) rotate(-12)"/>
-    </svg>
-    <section class="hero" aria-label="ezScales for iPad">
-      <div class="intro">
-        <div class="platform">Free for iPad</div>
-        <h1>From scales to <em>songs.</em></h1>
-        <small>Coming soon to the App Store</small>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="platform">Free for iPad</p>
+        <h1 id="hero-title">From scales<br> to <em>songs.</em></h1>
+        <p class="intro-copy">See how scales, chords and progressions fit together. Play them on the iPad keyboard, then use what you discover to write a song of your own.</p>
+        <div class="hero-actions">
+          <a class="hero-button" href="#screenshots">Explore the app <span aria-hidden="true">↓</span></a>
+          <small>Coming soon to the App Store</small>
+        </div>
       </div>
-      <div class="intro-copy">
-        <p>ezScales helps you learn the scales, chords and progressions behind the music you love, one key at a time.</p>
-        <p>Pick a key and see its scale light up on a large, playable keyboard, with finger numbers for either hand. Tap through the chords that belong to it. Hear them strung together as real progressions. Then build a song from them.</p>
-      </div>
+      <figure class="hero-visual">
+        <div class="tablet">
+          <img src="explore-preview.jpg" width="1800" height="1350" alt="Explore on iPad, showing a chord progression, matching scales and the playable keyboard" fetchpriority="high">
+        </div>
+      </figure>
     </section>
   </div>
-  <main id="screenshots">
-    <h2>Inside ezScales</h2>
+  <main class="wrap" id="screenshots" aria-labelledby="features-title">
+    <h2 id="features-title">Inside ezScales</h2>
     <div class="feature-menu" role="group" aria-label="Choose a feature" hidden>
       <button type="button" aria-pressed="true">Scales</button>
       <button type="button" aria-pressed="false">Chords</button>
@@ -210,7 +204,10 @@
       <small>Sounds: GeneralUser GS by S. Christian Collins.</small>
     </aside>
   </main>
-  <footer>© 2026 Christos Christodoulidis <a href="support.html">Support</a><a href="privacy.html">Privacy</a></footer>
+  <footer class="site-footer wrap">
+    <span>© 2026 Christos Christodoulidis</span>
+    <nav aria-label="Footer navigation"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  </footer>
   <dialog aria-label="Screenshot viewer">
     <button class="close" aria-label="Close screenshot viewer">×</button>
     <img alt="">
