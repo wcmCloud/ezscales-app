@@ -322,26 +322,52 @@ def number(version):
     return [int(part) for part in version.split(".")]
 
 
+# The new features to show with a picture, for each version. The rest fold away.
+HIGHLIGHTS = {
+    "2.1": {"Chord Map": "chord-map", "Read and play along": "song-score", "Scale picker": "scale-picker",
+            "Two Retro themes": "themes", "Breaks and fill-ins": "breaks", "Beat and tempo on every screen": "beat"},
+    "2.0": {"28 more moods": "progressions", "Four multicolour themes": "circle-of-fifths", "Guides on each screen": "guide-explore"},
+    "1.0": {"Learn": "scale", "Explore": "explore", "My Songs": "song", "Play and share": "reference-sheet"},
+}
+
+
+def count(number, one, many):
+    return f"{number} {one if number == 1 else many}"
+
+
 def releases():
     if not NOTES.exists():
         print("releases.html is unchanged:", NOTES, "is missing")
         return
-    intro = "What is new in each version of ezScales. From version 2.1, the app shows the same list in Settings, under What’s New."
-    out = [f'<div class="intro"><h1>Releases</h1><p>{intro}</p></div>']
-    for release in json.loads(NOTES.read_text())["releases"]:
+    notes = json.loads(NOTES.read_text())["releases"]
+    intro = "What is new in each version of ezScales."
+    jump = "".join(f'<a href="#v{r["version"]}">{r["version"]}</a>' for r in notes)
+    out = [f'<div class="intro"><h1>Releases</h1><p>{intro}</p><nav class="versions" aria-label="Versions">{jump}</nav></div>']
+    for release in notes:
         version = release["version"]
         if number(version) > number(PUBLIC):
-            when = "On its way to the App Store"
+            when = '<span class="badge soon">On its way to the App Store</span>'
         else:
             day = date.fromisoformat(release["date"])
-            when = f'<time datetime="{day}">{day.day} {day:%B %Y}</time>'
-        body = ""
-        for kind, heading in (("new", "New features"), ("improved", "Improvements"), ("fixed", "Bug fixes")):
-            items = [i for i in release["items"] if i["kind"] == kind]
+            latest = '<span class="badge">On the App Store</span>' if version == PUBLIC else ""
+            when = f'{latest}<time datetime="{day}">{day.day} {day:%B %Y}</time>'
+        kinds = {k: [i for i in release["items"] if i["kind"] == k] for k in ("new", "improved", "fixed")}
+        pictures = HIGHLIGHTS.get(version, {})
+        missing = pictures.keys() - {i["title"] for i in kinds["new"]}
+        assert not missing, f"{version} has no new feature called {missing}"
+        texts = {i["title"]: i["text"] for i in kinds["new"]}
+        cards = "".join(f'<li><a href="screens/{shot}.webp" aria-label="Enlarge: {escape(title)}"><img src="screens/{shot}.webp" width="1800" height="1350" alt="" loading="lazy"></a>'
+                        f"<h3>{text(title)}</h3><p>{text(texts[title])}</p></li>" for title, shot in pictures.items())
+        more = [i for i in kinds["new"] if i["title"] not in pictures]
+        folds = ""
+        for items, one, many in ((more, "more new feature", "more new features"),
+                                 (kinds["improved"], "improvement", "improvements"), (kinds["fixed"], "bug fix", "bug fixes")):
             if items:
-                body += f"<h3>{heading}</h3>" + block({i["title"]: i["text"] for i in items})
-        out.append(f'<section class="release" id="v{version}"><div class="version"><h2>{version}</h2><p>{when}</p></div>'
-                   f'<div class="copy"><p class="summary">{text(release["summary"])}</p>{body}</div></section>')
+                folds += (f"<details><summary>{count(len(items), one, many)}</summary>"
+                          + block({i["title"]: i["text"] for i in items}) + "</details>")
+        out.append(f'<section class="release" id="v{version}"><header><h2>{version}</h2><div><p class="summary">{text(release["summary"])}</p>'
+                   f'<p class="when">{when}</p></div></header>'
+                   + (f'<ul class="highlights">{cards}</ul>' if cards else "") + folds + "</section>")
     out.append('<p class="next"><a href="features.html">See how every feature works</a></p>')
     (HERE / "releases.html").write_text(document("Releases", intro, "\n".join(out)))
 
