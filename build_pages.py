@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""Writes features.html and one detailed page for each feature. Edit PAGES, then run: python3 build_pages.py"""
+import re
+from html import escape
+from pathlib import Path
+
+HERE = Path(__file__).parent
+PAID = "After the 60 free days, this is part of the paid version: one payment, no subscription."
+
+# file, menu name, title, introduction, card text, paid?, sections
+# A section is (heading, screenshot or None, screenshot description, blocks).
+# A block is a paragraph, a list of points, or a dict of name: explanation.
+PAGES = [
+("scales", "Scales", "Scales and the keyboard",
+ "Choose a key and one of 38 scales. ezScales shows its notes on cards and on a playable keyboard, with the fingers to use and a plain description of how it sounds.",
+ "38 scales, fingering, the keyboard, the dictionary and printable sheets.", False, [
+  ("See and play a scale", "scale", "C major with note names, steps and finger numbers", [
+    "Each note of the scale has a card with its letter, its Do Re Mi name and its place in the scale. Between the cards you see the size of each step: whole or half.",
+    "Tap **Play** to hear the scale while the keys light up. Then play the same notes yourself.",
+    ["Choose the right or left hand to see its finger numbers. 1 is the thumb and 5 is the little finger.",
+     "Finger numbers cover the major and minor scales, apart from a few minor keys. Pentatonic, blues and the rarer scales have none yet.",
+     "Read how the scale is built, how to practise it, and which key shares its notes.",
+     "Show letter names, Do Re Mi or both, and hide the finger numbers if you know them."]]),
+  ("Find the right scale", "scale-picker", "The scale picker, with a play button on every scale", [
+    "Tap the scale’s name at the top left. Every card says how the scale sounds and has a play button, so you can hear it before you choose.",
+    "Search for a name, such as Dorian, for a sound, such as dark or dreamy, or for a number, such as 5 notes. Star the scales you use most.",
+    {"Core": "Major, natural minor, harmonic minor and melodic minor.",
+     "Modes": "Dorian, Phrygian, Lydian, Mixolydian and Locrian.",
+     "Blues & pentatonic": "Major and minor pentatonic, blues, major blues and Egyptian pentatonic.",
+     "Jazz & film": "Lydian dominant, Altered, Lydian augmented, Mixolydian ♭6, Bebop dominant, Bebop major, Dorian ♭2 and Half-diminished.",
+     "Symmetric": "Whole tone, chromatic, augmented and both diminished scales.",
+     "World & exotic": "Phrygian dominant, Hungarian minor, Double harmonic, Harmonic major, Ukrainian Dorian, Neapolitan minor, Hirajoshi, In, In-sen, Kumoi and Yo."}]),
+  ("Change key", "key-picker", "The key picker", [
+    "Tap the key at the top left to choose another. The key and scale stay the same when you move between Scale, Chords, Progressions, Circle of 5ths and Explore, so everything on screen fits together."]),
+  ("Jump to the related key", "guide-scale", "The Scale guide, pointing at the relative minor", [
+    "Every major scale shares its notes with a minor one. Tap **Relative minor** to switch to it, such as from C major to A minor, and hear how the same notes can feel different."]),
+  ("A keyboard that makes room", "mini-keyboard", "The small keyboard shows up to four octaves", [
+    "The keyboard has two sizes, and you can hide it. The small one has slim keys shaped like those of a real mini keyboard, with up to four octaves. Songs remember their own keyboard size.",
+    "Tap the pedal button to let notes ring after you lift your fingers. A sustain pedal connected through MIDI works too."]),
+  ("Look up a musical term", "dictionary", "The musical dictionary", [
+    "Tap the book in Scale to open the dictionary. Search for a word or choose a topic. Many terms have a play button, so you can hear an example."]),
+  ("Print a sheet for the music stand", "reference-sheet", "A printable reference sheet", [
+    "Tap the printer in Scale or Chords, pick portrait or landscape, then print the sheet or share it as a PDF.",
+    {"Scale & chords": "One key on one sheet.", "Scale in 12 keys": "The same scale from every root.", "Chord types": "Every chord on one root."}]),
+ ]),
+("chords", "Chords", "Chords in your key",
+ "See every chord that belongs to a key, hear it, and find out which notes it is made of.",
+ "Every chord in a key, with its notes, inversions and Roman numeral.", False, [
+  ("Every chord that fits", "chords", "The chords of a key, with G major selected", [
+    "The Chords screen builds a chord on each note of the scale. Slide a finger across the cards to play them one after another. The keys light up, so you can copy the shape with your hand.",
+    ["Switch between triads, with three notes, and 7th chords, with four.",
+     "Try an inversion to change which note sounds lowest. It makes moving from chord to chord smoother.",
+     "For a scale without chords of its own, such as a pentatonic, you see the chords of the major or minor scale it belongs to."]]),
+  ("What the Roman numerals mean", "guide-chords", "The Chords guide, pointing at the symbols button", [
+    "Numerals show where a chord starts in the scale. In C major, I is C, IV is F, V is G and vi is A minor. A progression written in numerals works in every key, which is why musicians use them.",
+    "Capital letters are major chords and small letters are minor. The IV button in Chords opens a guide to all the symbols."]),
+  ("Play along with a beat", "beat", "Beat and tempo", [
+    "The metronome button at the top shows the tempo. Tap it for any tempo from 40 to 200 BPM and for clicks or drums. Hold it to turn the beat on or off. The button flashes on each beat, more strongly on the first beat of the bar."]),
+ ]),
+("progressions", "Progressions", "Chord progressions",
+ "Hear the chord sequences behind pop, jazz, blues and soul, then ask for new ones that suit a mood.",
+ "Classic progressions, 49 moods and chord substitutions.", False, [
+  ("Learn from the classics", "progressions", "A happy progression playing in C major", [
+    "Choose a progression, tap **Play** and follow the chords as they light up. Each one has a short note on why it works.",
+    ["Major keys include the classic three-chord progression, jazz ii–V–I, 12-bar blues, a gospel cadence, a soul loop and a tritone substitution.",
+     "Minor keys include the Andalusian, minor blues, Aeolian rock, a minor lament and the Neapolitan cadence.",
+     "Change the key and the chords follow. Loop them and set your own tempo to practise."]]),
+  ("Write one for a mood", None, "", [
+    "Pick a mood and ezScales writes a progression in your key, and changes the scale to suit it. Tap the mood again for another one, and choose 4, 8 or 12 bars. There are 49 moods in seven groups:",
+    {"Everyday": "Happy, Sad, Dreamy, Dark, Romantic, Nostalgic, Playful, Mysterious, Tense, Chill, Golden and Bittersweet.",
+     "Widescreen": "Cinematic, Heroic, Horizon, Stillness, Candlelit, Cathedral and Aurora.",
+     "Neon": "Nightdrive, Arcade, Afterglow, Hologram and Liftoff.",
+     "Dancefloor": "Rooftop, Basement, Warehouse, Strobe, Euphoria, Strut and Mirrorball.",
+     "After Hours": "Velvet, Honey, Raindrop, Sunday, Seabreeze, Speakeasy, Vinyl, Noir and Blue Hour.",
+     "Overdrive": "Punk, Heavy, Industrial and Fury.",
+     "Experimental": "Glitch, Mirror, Spiral, Morph and Prism. Mirror plays the first half backwards. Prism plays the same chord in three keys."},
+    "Moods with richer harmony, such as Dreamy and Speakeasy, switch to 7th chords and add colours of their own. Switch back to triads to hear the plain version."]),
+  ("Rearrange it", "edit-progression", "Rearranging a progression", [
+    "Move the chords into another order until the progression sounds right to you."]),
+  ("Swap a chord and compare", "guide-progressions", "The Progressions guide, pointing at the chords", [
+    "Double-tap a chord to open its substitution wheel. Choose another chord, then play **Before**, **After** or both, together with the chords around it. Keep the change only if you like it."]),
+  ("Take it into a song", None, "", [
+    "**Add to Song** puts the progression into a new or existing song. **Grow Song** writes a whole song around it. Both are part of [writing songs](song-ideas.html)."]),
+ ]),
+("circle-of-fifths", "Circle of Fifths", "The circle of fifths",
+ "The circle puts related keys next to each other. It shows which chords two keys share, and which key to try next.",
+ "See how keys are related and which chords they share.", False, [
+  ("Tap a key to go there", "circle-of-fifths", "The circle of fifths with E minor selected", [
+    "Major keys are on the outer ring, with their relative minors on the inner ring. Tap one and the whole app changes to that key.",
+    ["Each step clockwise goes up a fifth. Neighbouring keys share six of their seven notes.",
+     "The chords of the chosen key are coloured on the circle and shown on cards with their notes.",
+     "Below them are the chords of the relative key, so you can compare the two.",
+     "Tap or slide across the cards to hear the chords without changing key."]]),
+  ("How it helps you write", "guide-circle", "The Circle of 5ths guide, pointing at the circle", [
+    "Slide around the rings to travel between keys. The coloured slices are the chords of the key you are in, and you can see them change as you go.",
+    "Keys that are close together have many chords in common, so moving between them sounds natural. Choose a neighbour when a bridge needs a gentle lift, or a key across the circle for a surprise."]),
+ ]),
+("explore", "Explore", "Explore",
+ "Play some notes and find out what they are. Explore names your chord, shows the scales that fit and suggests what to play next.",
+ "Name a chord, find matching scales and build a progression.", True, [
+  ("What am I playing?", "explore-starter", "A chord with its matching scales and suggestions", [
+    "Tap keys on the screen to select them. Explore names the chord and its inversion. **Matching scales** lists the scales that contain your notes, and tapping one uses it in the whole app.",
+    "**Try next** suggests chords that follow well. Listen to each one, tap **Use** to add it, or tap **Shuffle** for others."]),
+  ("Build a progression", "explore", "A progression in Explore", [
+    "Add chords from the row of chords in your key, from a suggestion or from the keyboard. They play in the order you see them, and **Loop** repeats them.",
+    "Drag a chord by its three lines to move it. **Undo** takes back each change."]),
+  ("Shape each chord", "guide-explore", "The Explore guide, pointing at a chord", [
+    "Tap a chord in your progression to hear it and open its menu:",
+    {"Inversion and octave": "Choose the lowest note, and how high the chord sits.",
+     "Length": "From 1 to 4 beats for this chord, or the length you set for all of them.",
+     "Pattern": "Play the chord as a rhythm, an arpeggio or a groove. See [chord patterns](songs.html#chord-patterns).",
+     "Replace": "Open the chord wheel to swap the chord, or to add one before or after it. You can hear it in place first.",
+     "Duplicate and delete": "For one chord, or for several with **Select**."},
+    "You can copy one chord’s octave, inversion, length or pattern to all the others."]),
+  ("Find chords for a melody", "harmoniser", "Suggested chords for a melody", [
+    "Tap **Harmonise**, then **Record**. After four clicks, play your melody one note at a time. ezScales suggests chords for each part and shows how much of the melody each chord contains. Swap any of them, then add the result to your progression.",
+    "Turn the click off to play freely."]),
+  ("Send it to a song", "explore-add-to-song", "Adding a progression to a song", [
+    "**Add to Song** carries the chords and their lengths into a new or existing song. **Grow Song** uses them as the start of a whole song. See [ideas for songs](song-ideas.html)."]),
+ ]),
+("song-ideas", "Song ideas", "Start a song",
+ "An empty page is the hardest part. ezScales gives you three ways to start: a map of chords, a sketch from a mood, or a progression you already like.",
+ "The Chord Map, Sketch a Song and Grow Song.", True, [
+  ("Find chords on the Chord Map", "chord-map", "The Chord Map", [
+    "The big bubbles are the main chords of your scale. Borrowed and more adventurous chords float around them. Tap a bubble to hear it, and collect the ones you like.",
+    ["Drag a bubble to **Your chords**, or tap it and tap **Add**.",
+     "Slide across several bubbles to hear them as a path, then keep the whole path.",
+     "Put the chords in your section, or tap **Grow the rest** to have the other sections written too."]]),
+  ("Look for a richer chord", "guide-chord-map", "The Chord Map guide", [
+    "Touch and hold a bubble to open variations of that chord, and hear each one before you keep it."]),
+  ("Sketch a song from a mood", "song-sketch", "Choosing a mood and a shape", [
+    "Choose a mood, a tempo, a key and a song shape. You can also choose the way the chords are played, keep one instrument throughout, leave out the bass or drums, and give a section its own scale, sound and beat."]),
+  ("Safe or surprising?", "guide-sketch", "The Sketch a Song guide, pointing at the levels", [
+    "Decide how far the song may go from what you expect:",
+    {"Familiar": "Well-known chord moves.",
+     "Curious": "Some borrowed and richer chords.",
+     "Adventurous": "Chords that pull towards the next one, uneven phrases and a bridge in another key.",
+     "Wild": "Jumps to distant keys, and unusual pairs of instruments."},
+    "The song remembers its level, so the dice keeps writing in the same spirit."]),
+  ("Compare three ideas", "song-ideas", "Three ideas to compare", [
+    "**Hear ideas** plays two bars of each section with the keys lit up. A line under each idea says what makes it different. Ask for three more as often as you like. Nothing is saved until you choose one.",
+    "Every section arrives with chords, bass, a chord part and drums, ready to change. Tap the dice to rewrite one section or the whole song, and lock the sections you want to keep."]),
+  ("Grow a song from your own chords", None, "", [
+    "**Grow Song**, in Progressions and Explore, starts from your progression. Choose the section that plays it, a mood and a shape, and the other sections are written from its chords. Use the Chord Map to pick chords for a certain section, such as the bridge.",
+    "If you gave your chords patterns in Explore, they come along, and the intro and outro echo them."]),
+ ]),
+("songs", "My Songs", "Arrange a song",
+ "My Songs is where chords become a song. Build it from verses, choruses and bridges, and give each one its own sound.",
+ "Sections, chord patterns, bass, drums, breaks, takes and the mixer.", True, [
+  ("All your songs in one place", "my-songs", "My Songs, with an emoji and a colour for each song", [
+    "Each song has a card with its key, tempo, sections and first chords. Give it a colour and one of 340 emojis. Songs save by themselves, on your iPad.",
+    "**New Song Like This** starts an empty song with the sections, scales and sounds of one you already have."]),
+  ("Listen without opening it", "play-from-list", "Playing a song from the list", [
+    "Tap play on a card to hear the whole song. The card shows the section and chord you are hearing."]),
+  ("Build it from sections", "song", "A song arranged in sections", [
+    "Add a verse, chorus or bridge, fill it with chords and set how many times it repeats. A section can have its own scale, instrument, bass and beat.",
+    ["Choose 4/4, 3/4, 2/4, 6/8, 5/4, 7/8 or 12/8 time.",
+     "Keep editing while the song plays. Changes come in at the next bar."]]),
+  ("Reuse what you made", "guide-section", "The song guide, pointing at a section’s menu", [
+    "Open a section’s menu to do more with it:",
+    ["Change one chorus, then give the same music to every chorus.",
+     "Copy only the sound of a section to others: the instrument, beat, bass, pattern or volumes.",
+     "Add another take of the section to try a different version."]]),
+  ("Change a chord", "chord-tools", "Tools for the selected chord", [
+    "Tap a chord to open its tools: replace it, change its inversion, octave or length, give it a pattern, or play the song from there. Double-tap it to try substitutions before and after. Drag it to move it, or into another section to leave a copy."]),
+  ("Chord patterns", "chord-patterns", "Choosing an arpeggio for a chord", [
+    "A chord doesn’t have to be a block of notes. Give a pattern to one chord, a section or the whole song:",
+    {"Whole chord": "30 rhythms, from held chords and ballads to bossa, swing and house stabs.",
+     "Arpeggios": "One note at a time: up, down, rolling, skipping or scattered.",
+     "Broken chords": "The chord in groups, such as Alberti, rocking or fingerpicked.",
+     "Moving chords": "Chords that climb, fall, sway or resolve.",
+     "Electronic": "Synth lines, echoes and bells.",
+     "Grooves": "Low notes and chords together: lo-fi, neo-soul, Afrobeats, reggaeton, montuno and more."},
+    "Many patterns let you change the speed, range and length. **Probability** plays the lighter notes only some of the time, so a loop keeps changing a little."]),
+  ("Draw your own pattern", "pattern-editor", "Drawing a pattern on the step grid", [
+    "Tap steps on a grid, with a row for each note of the chord. Tap again for an accent, or drag to hold a note. Start from a ready-made pattern if you like, and save yours for other chords."]),
+  ("Bass and accompaniment", None, "", [
+    "The bass follows your chords, so it changes when they do. Choose root and fifth, walking, groove, octaves, arpeggio or melodic, ask for a new variation, or write your own in steps. **Suggest a layout** varies the parts from bar to bar to suit a verse, chorus or bridge."]),
+  ("Breaks and drum fills", "breaks", "Adding a break at the end of a section", [
+    "Lead into the next section. The drums can drop out, the chords or the drums can play alone, or everyone can stop after one hit. Choose how long the break lasts, add a fill, and decide whether a crash opens the next part."]),
+  ("Mix it", "mixer", "The mixer", [
+    "Balance the volumes for the whole song or for one section. **Humanise** adds small changes in timing and touch, so playback sounds less mechanical."]),
+  ("Try things without losing anything", "guide-checkpoints", "The song guide, pointing at checkpoints", [
+    {"Takes": "Keep up to three versions of a section, A, B and C, and switch between them while you listen.",
+     "Checkpoints": "Save the song as it is, change anything you like, and go back later. The version you leave is saved too.",
+     "Undo and redo": "They work while the song plays."}]),
+ ]),
+("read-and-share", "Read & share", "Read, print and export a song",
+ "Open a song as chords with your lyrics or as sheet music, play along with it, and send it to people or to other apps.",
+ "Lyrics, sheet music, PDF, audio, MIDI and Ableton Live.", True, [
+  ("Follow the score", "song-score", "A song as a score while it plays", [
+    "Tap the page button on a song’s card and choose **Score**. It shows the notes your chords and bass play on two staves, with chord names, repeats and the time signature. Drums aren’t written.",
+    ["The page follows the music. Tap any bar to start there.",
+     "Very free rhythms are written a little more simply than they sound."]]),
+  ("Practise the hard part", "guide-song-view", "The song view guide, pointing at Repeat section", [
+    "Repeat one section until your hands know it, and slow the music down while you learn. Neither changes the song itself."]),
+  ("Or just chords and words", "song-chords", "Chords and lyrics that follow the music", [
+    "**Chords** shows each bar with its chord, its notes and your lyrics. It suits singing along or playing from a music stand."]),
+  ("Write the lyrics", "song-lyrics", "Lyrics while a song plays", [
+    "Every section has room for lyrics or notes. They appear on the section and above the playback controls while it plays. You can share them as text."]),
+  ("Print or share a PDF", "song-share", "Sharing sheet music", [
+    "Choose chords, score or both, with or without lyrics, and the paper size. Then print the pages or share the PDF."]),
+  ("Export the music", None, "", [
+    {"Audio": "The finished song with its sounds and effects, with or without the beat.",
+     "MIDI": "For GarageBand, Logic Pro and most other music apps. The beat, bass and keys are on separate tracks.",
+     "Ableton Live Set": "For Live 11 or later on a computer. Each instrument, bass sound and drum kit has a track of its own."},
+    "MIDI files and Live Sets hold the notes, not the sounds, so you choose the instruments in the other app."]),
+  ("What stays free", None, "", [
+    "You can always play, view, export and delete the songs you made, also after the 60 free days and without paying."]),
+ ]),
+("sound", "Sound", "Sounds, beats and effects",
+ "Choose from 265 instrument sounds, play along with drums and shape everything with effects.",
+ "265 sounds, drum patterns, effects, MIDI keyboards and AirPlay.", False, [
+  ("265 instrument sounds", "sounds", "Instrument sounds in families", [
+    "Sounds are grouped in families: pianos, electric pianos and mallets, organs, guitars, basses, strings, choirs, brass, reeds, flutes, synths, world instruments, percussion and more. Search for a name and star your favourites.",
+    {"Kawai Upright": "A real living-room piano.", "Rhodes Mark I": "A warm electric piano, recorded from soft to hard.",
+     "Spanish Guitar": "Real nylon strings.", "Lately Bass": "A punchy synth bass."}]),
+  ("Clicks and drums", "drums", "Drum patterns", [
+    "Practise with a simple click, or play along with drums in styles such as rock, pop, funk, disco, house, boom bap, trap, reggae, bossa nova, samba, jazz and waltz. Set the volume and balance, and any tempo from 40 to 200 BPM."]),
+  ("One button for the beat", "guide-beat", "The guide, pointing at the beat and tempo button", [
+    "The same button is at the top of every main screen. Tap it for the tempo, drum patterns, volume and count-in, or touch and hold it to turn the beat on or off."]),
+  ("Effects", "effects", "Instrument effects", [
+    "The instruments and the beat have their own effects. In a song, a section can have effects of its own too.",
+    {"Reverb": "13 spaces, from a small room to a cathedral.", "Delay": "Echoes, by hand or in time with the tempo.",
+     "Distortion": "Crunch, Fuzz, Lo-fi and Old phone.", "EQ": "Turn the low, middle and high sounds up or down.",
+     "Tone and Punch": "Make the sound darker, and even out loud and quiet notes."},
+    "Tap **Preview** to hear your changes. Effects are part of exported audio."]),
+  ("Connect a keyboard or a speaker", None, "", [
+    ["Play ezScales from a USB or Bluetooth LE MIDI keyboard, with its sustain pedal.",
+     "Send the sound to an AirPlay speaker or Apple TV with the button at the top of the screen. The highlighted chords wait for the speaker, but keys you press are heard a moment late. For playing along, use the iPad speaker or wired headphones."]]),
+ ]),
+("themes", "Themes & help", "Themes, guides and settings",
+ "Make ezScales look the way you like, and find help on the screen where you need it.",
+ "Fourteen themes, guides on each screen and your privacy.", False, [
+  ("Fourteen themes", "themes", "Choosing a theme", [
+    "The keyboard, the cards and the background all change together.",
+    {"Retro": "Boom Bap and Night Pads look like classic drum machines. Boom Bap is the default.",
+     "Multicolour": "Fruit Salad, Macaron, Neon Arcade and Liquorice.",
+     "Light": "Ivory, Sky, Mint and Pastel.",
+     "Dark": "Midnight, Inverse, Concert Black and Studio."},
+    "In the multicolour and retro themes, colours have a meaning. Each kind of chord has its own, and so do verses, choruses and bridges."]),
+  ("A guide on each screen", "guide-my-songs", "The My Songs guide, pointing at the page button", [
+    "Tap the question mark for a short guide. An arrow points at one control at a time, including the double taps, holds and menus that are easy to miss. Where it says **Try it now**, you can have a go before you move on.",
+    "**Help** in Settings answers common questions, and you can search it. **What’s New** lists what changed in each version."]),
+  ("Private and offline", None, "", [
+    "ezScales works without an internet connection or an account. There are no ads and it collects no data. Your songs stay on your iPad, so keep a device backup if you want to recover them later. See the [privacy policy](privacy.html)."]),
+ ]),
+]
+
+
+def text(value):
+    value = escape(value, quote=False)
+    value = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", value)
+    return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', value)
+
+
+def block(item):
+    if isinstance(item, list):
+        return "<ul>" + "".join(f"<li>{text(i)}</li>" for i in item) + "</ul>"
+    if isinstance(item, dict):
+        return "<dl>" + "".join(f"<div><dt>{text(k)}</dt><dd>{text(v)}</dd></div>" for k, v in item.items()) + "</dl>"
+    return f"<p>{text(item)}</p>"
+
+
+def slug(heading):
+    return re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-")
+
+
+def document(title, description, main):
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)} · ezScales</title>
+<meta name="description" content="{escape(description)}">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body class="guide-page">
+<header class="site-header wrap">
+  <a class="brand" href="./"><img src="icon.png" width="68" height="68" alt="">ezScales</a>
+  <nav aria-label="Main navigation">
+    <a href="features.html"{' aria-current="page"' if title == "Features" else ""}>Features</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</header>
+<main class="wrap">
+{main}
+</main>
+<footer class="site-footer wrap">
+  <span>© 2026 Christos Christodoulidis</span>
+  <nav aria-label="Footer navigation"><a href="features.html">Features</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</footer>
+</body>
+</html>
+"""
+
+
+def picture(name, alt, lazy=True):
+    return (f'<figure><a class="tablet" href="screens/{name}.webp" aria-label="Enlarge: {escape(alt)}"><img src="screens/{name}.webp" '
+            f'width="1800" height="1350" alt="{escape(alt)}"{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}></a>'
+            f"<figcaption>{escape(alt)}</figcaption></figure>")
+
+
+COMING = '<p class="note">These pages show version 2.1, which is on its way to the App Store.</p>'
+
+
+def main():
+    for i, (file, menu, title, intro, _, paid, sections) in enumerate(PAGES):
+        tabs = "".join(f'<a href="{p[0]}.html"{" aria-current=" + chr(34) + "page" + chr(34) if p[0] == file else ""}>{escape(p[1])}</a>'
+                       for p in PAGES)
+        out = [f'<nav class="topics" aria-label="Features">{tabs}</nav>',
+               f'<div class="intro"><h1>{escape(title)}</h1><p>{text(intro)}</p>']
+        if paid:
+            out.append(f'<p class="note">{PAID}</p>')
+        out.append(COMING + "</div>")
+        shown = 0
+        for heading, shot, alt, blocks in sections:
+            body = "".join(block(b) for b in blocks)
+            kind = "topic" if shot else "topic plain"
+            figure = picture(shot, alt, shown > 0) if shot else ""
+            shown += bool(shot)
+            out.append(f'<section class="{kind}" id="{slug(heading)}"><div class="copy"><h2>{escape(heading)}</h2>{body}</div>{figure}</section>')
+        after = PAGES[(i + 1) % len(PAGES)]
+        out.append(f'<p class="next"><a href="features.html">All features</a><a href="{after[0]}.html">Next: {escape(after[2])}</a></p>')
+        (HERE / f"{file}.html").write_text(document(title, intro, "\n".join(out)))
+    cards = []
+    for file, menu, title, intro, card, paid, sections in PAGES:
+        shot = {"song-ideas": "chord-map", "read-and-share": "song-score", "explore": "explore"}.get(
+            file, next(s[1] for s in sections if s[1]))
+        cards.append(f'<a class="card" href="{file}.html"><img src="screens/{shot}.webp" width="1800" height="1350" alt="" loading="lazy">'
+                     f"<h2>{escape(title)}</h2><p>{escape(card)}</p></a>")
+    intro = "What ezScales does, screen by screen. Choose a topic to see how it works."
+    (HERE / "features.html").write_text(document("Features", intro,
+        f'<div class="intro"><h1>Features</h1><p>{intro}</p>{COMING}</div>\n<div class="cards">' + "\n".join(cards) + "</div>"))
+
+
+main()

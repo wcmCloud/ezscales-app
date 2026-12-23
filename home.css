@@ -208,7 +208,8 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.35rem); letter-spacing: -.045em; line-heig
 .feature li + li { margin-top: .65rem; }
 .feature li::marker { color: var(--gold); }
 .feature p { margin-top: .75rem; color: var(--muted); }
-.screenshot-links a { color: var(--gold); }
+.screenshot-links a, .more a { color: var(--gold); }
+.more { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-weight: 650; }
 
 .controls {
   display: flex;
