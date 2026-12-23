@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""Writes features.html and one detailed page for each feature. Edit PAGES, then run: python3 build_pages.py"""
+"""Writes features.html, one detailed page for each feature, and releases.html.
+
+Edit PAGES for the features. The releases come from the app's own What's New file, in ../ezScales.
+When a new version is public, change PUBLIC. Then run: python3 build_pages.py
+"""
+import json
 import re
+from datetime import date
 from html import escape
 from pathlib import Path
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
+NOTES = HERE.parent / "ezScales/ezScales/Resources/ReleaseNotes.json"
+PUBLIC = "2.0"  # the newest version on the App Store
 PAID = "After the 60 free days, this is part of the paid version: one payment, no subscription."
 
 # file, menu name, title, introduction, card text, paid?, sections
@@ -283,6 +291,7 @@ def document(title, description, main):
   <a class="brand" href="./"><img src="icon.png" width="68" height="68" alt="">ezScales</a>
   <nav aria-label="Main navigation">
     <a href="features.html"{' aria-current="page"' if title == "Features" else ""}>Features</a>
+    <a href="releases.html"{' aria-current="page"' if title == "Releases" else ""}>Releases</a>
     <a href="support.html">Support</a>
     <a href="privacy.html">Privacy</a>
   </nav>
@@ -292,7 +301,7 @@ def document(title, description, main):
 </main>
 <footer class="site-footer wrap">
   <span>© 2026 Christos Christodoulidis</span>
-  <nav aria-label="Footer navigation"><a href="features.html">Features</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  <nav aria-label="Footer navigation"><a href="features.html">Features</a><a href="releases.html">Releases</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
 </footer>
 </body>
 </html>
@@ -306,6 +315,35 @@ def picture(name, alt, lazy=True):
 
 
 COMING = '<p class="note">These pages show version 2.1, which is on its way to the App Store.</p>'
+
+
+
+def number(version):
+    return [int(part) for part in version.split(".")]
+
+
+def releases():
+    if not NOTES.exists():
+        print("releases.html is unchanged:", NOTES, "is missing")
+        return
+    intro = "What is new in each version of ezScales. From version 2.1, the app shows the same list in Settings, under What’s New."
+    out = [f'<div class="intro"><h1>Releases</h1><p>{intro}</p></div>']
+    for release in json.loads(NOTES.read_text())["releases"]:
+        version = release["version"]
+        if number(version) > number(PUBLIC):
+            when = "On its way to the App Store"
+        else:
+            day = date.fromisoformat(release["date"])
+            when = f'<time datetime="{day}">{day.day} {day:%B %Y}</time>'
+        body = ""
+        for kind, heading in (("new", "New features"), ("improved", "Improvements"), ("fixed", "Bug fixes")):
+            items = [i for i in release["items"] if i["kind"] == kind]
+            if items:
+                body += f"<h3>{heading}</h3>" + block({i["title"]: i["text"] for i in items})
+        out.append(f'<section class="release" id="v{version}"><div class="version"><h2>{version}</h2><p>{when}</p></div>'
+                   f'<div class="copy"><p class="summary">{text(release["summary"])}</p>{body}</div></section>')
+    out.append('<p class="next"><a href="features.html">See how every feature works</a></p>')
+    (HERE / "releases.html").write_text(document("Releases", intro, "\n".join(out)))
 
 
 def main():
@@ -336,6 +374,7 @@ def main():
     intro = "What ezScales does, screen by screen. Choose a topic to see how it works."
     (HERE / "features.html").write_text(document("Features", intro,
         f'<div class="intro"><h1>Features</h1><p>{intro}</p>{COMING}</div>\n<div class="cards">' + "\n".join(cards) + "</div>"))
+    releases()
 
 
 main()

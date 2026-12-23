@@ -46,7 +46,22 @@ figcaption { margin-top: .75rem; color: var(--muted); font-size: .9rem; text-ali
 .card img { border-radius: .6rem; }
 .card h2 { margin: 1rem .5rem 0; font-size: 1.3rem; line-height: 1.2; letter-spacing: -.02em; }
 .card p { margin: .35rem .5rem 0; color: var(--muted); }
+.release {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
+  padding-block: clamp(2rem, 4vw, 3.25rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+.version h2 { color: var(--gold); font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; letter-spacing: -.045em; }
+.version p { margin-top: .5rem; color: var(--muted); }
+.release .summary { margin-top: 0; color: var(--ink); font-size: 1.25rem; }
+.release h3 { margin: 2rem 0 0; font-size: 1.3rem; letter-spacing: -.02em; }
+.release dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.1rem 2rem; }
+.release dl > div + div { margin-top: 0; }
 @media (max-width: 52rem) {
+  .release { grid-template-columns: minmax(0, 1fr); }
   .topic { grid-template-columns: minmax(0, 1fr); }
   .topics { flex-wrap: nowrap; overflow-x: auto; }
   .topics a { flex: none; }
