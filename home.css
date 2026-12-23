@@ -75,11 +75,14 @@ h1 em {
 
 .hero-actions {
   display: flex;
-  align-items: flex-start;
-  flex-direction: column;
-  gap: .75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
   margin-top: 1.75rem;
 }
+
+.store-badge { display: block; border-radius: .6rem; }
+.store-badge img { display: block; height: 54px; width: auto; }
 
 small { font-size: .875rem; color: var(--muted); }
 
