@@ -21,19 +21,19 @@ let screenshotIndex = 0;
 function renderScreenshot() {
   const items = screenshots[featureIndex];
   const item = items[screenshotIndex];
-  const caption = items.length > 1
-    ? `${item.title} · ${screenshotIndex + 1} of ${items.length}`
-    : item.title;
+  const count = items.length > 1 ? `${screenshotIndex + 1} of ${items.length}` : '';
 
   tablet.href = item.href;
   tablet.querySelector('img').src = item.href;
   tablet.querySelector('img').alt = item.alt;
-  preview.querySelector('.caption').textContent = caption;
+  preview.querySelector('.count').textContent = count;
+  preview.querySelector('.title').textContent = item.title;
 
   if (dialog.open) {
     dialog.querySelector('img').src = item.href;
     dialog.querySelector('img').alt = item.alt;
-    dialog.querySelector('strong').textContent = caption;
+    dialog.querySelector('.count').textContent = count;
+    dialog.querySelector('.title').textContent = item.title;
   }
 }
 
