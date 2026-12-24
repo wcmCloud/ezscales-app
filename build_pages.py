@@ -120,6 +120,12 @@ PAGES = [
      "Replace": "Open the chord wheel to swap the chord, or to add one before or after it. You can hear it in place first.",
      "Duplicate and delete": "For one chord, or for several with **Select**."},
     "You can copy one chord’s octave, inversion, length or pattern to all the others."]),
+  ("Swap a chord with the circle of fifths", "explore-chord-wheel", "The chord wheel for a chord in Explore", [
+    "Double-tap a chord’s name, or touch and hold it, to open a wheel made for that chord. Your chord is in the centre, with others that could go there around it.",
+    {"Inner ring": "The chord’s closest neighbours on the [circle of fifths](circle-of-fifths.html): its relative, a fifth up and a fifth down.",
+     "Outer ring": "Other choices, such as suspended, borrowed and extended chords."},
+    "Tap a chord to hear it and read why it works. Play **Before** and **After** to compare them with the chords on either side, then replace your chord, or add the new one before or after it.",
+    "**Change root**, **Major**, **Minor** and **Dom 7** put another chord in the centre, and the rings change to match."]),
   ("Find chords for a melody", "harmoniser", "Suggested chords for a melody", [
     "Tap **Harmonise**, then **Record**. After four clicks, play your melody one note at a time. ezScales suggests chords for each part and shows how much of the melody each chord contains. Swap any of them, then add the result to your progression.",
     "Turn the click off to play freely."]),
@@ -148,6 +154,11 @@ PAGES = [
   ("Compare three ideas", "song-ideas", "Three ideas to compare", [
     "**Hear ideas** plays two bars of each section with the keys lit up. A line under each idea says what makes it different. Ask for three more as often as you like. Nothing is saved until you choose one.",
     "Every section arrives with chords, bass, a chord part and drums, ready to change. Tap the dice to rewrite one section or the whole song, and lock the sections you want to keep."]),
+  ("Try another chord in the song", "song-chord-wheel", "The chord wheel for a chord in a song", [
+    "Once you have chosen an idea, you can change any chord in it. Double-tap one to open its wheel. The inner ring shows its closest neighbours on the [circle of fifths](circle-of-fifths.html), and the outer ring has other chords that could take its place.",
+    ["The suggestions follow the section’s own key and the chord that comes next.",
+     "Tap a chord to hear it with the section’s instrument, and read why it works.",
+     "Play **Before** and **After** to compare the two, then tap **Apply** if you like the change."]]),
   ("Grow a song from your own chords", None, "", [
     "**Grow Song**, in Progressions and Explore, starts from your progression. Choose the section that plays it, a mood and a shape, and the other sections are written from its chords. Use the Chord Map to pick chords for a certain section, such as the bridge.",
     "If you gave your chords patterns in Explore, they come along, and the intro and outro echo them."]),
