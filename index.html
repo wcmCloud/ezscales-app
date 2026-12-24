@@ -8,8 +8,8 @@
   <meta property="og:image" content="https://wcmcloud.github.io/ezscales-app/explore-preview.jpg">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="home.css">
-  <script src="gallery.js" defer></script>
+  <link rel="stylesheet" href="home.css?v=2">
+  <script src="gallery.js?v=2" defer></script>
 </head>
 <body>
   <div class="masthead">
@@ -68,14 +68,14 @@
     </div>
     <div class="showcase">
       <div class="preview" hidden>
-        <a class="tablet" href="screens/scale.webp" aria-label="Enlarge current screenshot">
-          <img src="screens/scale.webp" width="1800" height="1350" alt="C major scale with note names and fingering">
-        </a>
-        <div class="controls">
+        <div class="stage">
           <button type="button" aria-label="Previous screenshot" data-step="-1">‹</button>
-          <span class="caption" aria-live="polite"></span>
+          <a class="tablet" href="screens/scale.webp" aria-label="Enlarge current screenshot">
+            <img src="screens/scale.webp" width="1800" height="1350" alt="C major scale with note names and fingering">
+          </a>
           <button type="button" aria-label="Next screenshot" data-step="1">›</button>
         </div>
+        <p class="caption" aria-live="polite"><span class="count"></span> <span class="title"></span></p>
       </div>
     <section class="feature" aria-labelledby="feature-0">
       <div class="feature-copy">
@@ -252,12 +252,12 @@
   </footer>
   <dialog aria-label="Screenshot viewer">
     <button class="close" aria-label="Close screenshot viewer">×</button>
-    <img alt="">
-    <div class="controls">
-      <button aria-label="Previous screenshot" data-step="-1">‹</button>
-      <strong aria-live="polite"></strong>
-      <button aria-label="Next screenshot" data-step="1">›</button>
+    <div class="stage">
+      <button type="button" aria-label="Previous screenshot" data-step="-1">‹</button>
+      <img width="1800" height="1350" alt="">
+      <button type="button" aria-label="Next screenshot" data-step="1">›</button>
     </div>
+    <p class="caption" aria-live="polite"><span class="count"></span> <span class="title"></span></p>
   </dialog>
 </body>
 </html>

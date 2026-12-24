@@ -211,17 +211,10 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.35rem); letter-spacing: -.045em; line-heig
 .screenshot-links a, .more a { color: var(--gold); }
 .more { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-weight: 650; }
 
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .875rem;
-  margin-top: .875rem;
-  min-height: 44px;
-}
+/* The arrows sit on the sides of the picture, so the caption can't move them. */
+.stage { position: relative; }
 
-.controls button, .close {
-  flex: 0 0 44px;
+.stage button, .close {
   width: 44px;
   height: 44px;
   padding: 0 0 4px;
@@ -231,8 +224,30 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.35rem); letter-spacing: -.045em; line-heig
   font: 28px/1 Arial, sans-serif;
 }
 
-.controls button:hover, .close:hover { background: var(--gold); color: var(--dark-ink); }
-.caption, dialog strong { color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+.stage button {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  transform: translateY(-50%);
+  border-color: #9983a5;
+  box-shadow: 0 4px 14px #110716b0;
+  touch-action: manipulation;
+}
+
+.stage [data-step="-1"] { left: -18px; }
+.stage [data-step="1"] { right: -18px; }
+.stage button:hover, .close:hover { background: var(--gold); color: var(--dark-ink); }
+
+/* Room for the count and two lines of text, so nothing below moves either. */
+.caption {
+  min-height: 4.8em;
+  margin-top: .875rem;
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.caption span { display: block; }
+.count { min-height: 1.6em; color: var(--gold); font-weight: 650; font-variant-numeric: tabular-nums; }
 
 aside {
   margin-top: clamp(2.5rem, 5vw, 4rem);
@@ -245,7 +260,10 @@ aside h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); }
 aside p, aside small { display: block; margin-top: .5rem; color: var(--muted); }
 
 dialog {
-  padding: .5rem;
+  box-sizing: content-box;
+  /* Set by the screen size, so a long caption wraps and never widens it. */
+  width: min(calc(96vw - 44px), max(12rem, calc((100dvh - 11.5rem) * 4 / 3)), 100rem);
+  padding: .5rem 22px;
   border: 0;
   background: transparent;
   color: var(--ink);
@@ -253,7 +271,7 @@ dialog {
   max-height: 100dvh;
 }
 dialog::backdrop { background: #100818ed; }
-dialog img { width: min(92vw, max(12rem, calc((100dvh - 9rem) * 4 / 3)), 100rem); border-radius: .75rem; }
+dialog img { width: 100%; border-radius: .75rem; }
 .close { display: block; margin: 0 0 .625rem auto; }
 body:has(dialog[open]) { overflow: hidden; }
 
@@ -286,4 +304,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .hero { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: clamp(3.35rem, 10vw, 5.5rem); }
   .hero-visual { max-width: 34rem; }
+  .stage [data-step="-1"] { left: -12px; }
+  .stage [data-step="1"] { right: -12px; }
 }
