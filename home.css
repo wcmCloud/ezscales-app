@@ -211,44 +211,6 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.35rem); letter-spacing: -.045em; line-heig
 .screenshot-links a, .more a { color: var(--gold); }
 .more { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-weight: 650; }
 
-/* The arrows sit on the sides of the picture, so the caption can't move them. */
-.stage { position: relative; }
-
-.stage button, .close {
-  width: 44px;
-  height: 44px;
-  padding: 0 0 4px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--raised);
-  font: 28px/1 Arial, sans-serif;
-}
-
-.stage button {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  transform: translateY(-50%);
-  border-color: #9983a5;
-  box-shadow: 0 4px 14px #110716b0;
-  touch-action: manipulation;
-}
-
-.stage [data-step="-1"] { left: -18px; }
-.stage [data-step="1"] { right: -18px; }
-.stage button:hover, .close:hover { background: var(--gold); color: var(--dark-ink); }
-
-/* Room for the count and two lines of text, so nothing below moves either. */
-.caption {
-  min-height: 4.8em;
-  margin-top: .875rem;
-  color: var(--muted);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-.caption span { display: block; }
-.count { min-height: 1.6em; color: var(--gold); font-weight: 650; font-variant-numeric: tabular-nums; }
-
 aside {
   margin-top: clamp(2.5rem, 5vw, 4rem);
   padding: clamp(1.5rem, 4.5vw, 3.5rem);
@@ -258,22 +220,6 @@ aside {
 }
 aside h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); }
 aside p, aside small { display: block; margin-top: .5rem; color: var(--muted); }
-
-dialog {
-  box-sizing: content-box;
-  /* Set by the screen size, so a long caption wraps and never widens it. */
-  width: min(calc(96vw - 44px), max(12rem, calc((100dvh - 11.5rem) * 4 / 3)), 100rem);
-  padding: .5rem 22px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  max-width: 96vw;
-  max-height: 100dvh;
-}
-dialog::backdrop { background: #100818ed; }
-dialog img { width: 100%; border-radius: .75rem; }
-.close { display: block; margin: 0 0 .625rem auto; }
-body:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width: 54rem) {
   .hero { gap: 2.75rem; }
@@ -304,6 +250,4 @@ body:has(dialog[open]) { overflow: hidden; }
   .hero { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: clamp(3.35rem, 10vw, 5.5rem); }
   .hero-visual { max-width: 34rem; }
-  .stage [data-step="-1"] { left: -12px; }
-  .stage [data-step="1"] { right: -12px; }
 }

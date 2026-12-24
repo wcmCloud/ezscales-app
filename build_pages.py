@@ -285,6 +285,8 @@ def document(title, description, main):
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="viewer.css">
+<script src="viewer.js" defer></script>
 </head>
 <body class="guide-page">
 <header class="site-header wrap">
