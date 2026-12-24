@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NOTES = HERE.parent / "ezScales/ezScales/Resources/ReleaseNotes.json"
-PUBLIC = "2.0"  # the newest version on the App Store
+PUBLIC = "2.1"  # the newest version on the App Store
 PAID = "After the 60 free days, this is part of the paid version: one payment, no subscription."
 
 # file, menu name, title, introduction, card text, paid?, sections
@@ -153,7 +153,8 @@ PAGES = [
     "The song remembers its level, so the dice keeps writing in the same spirit."]),
   ("Compare three ideas", "song-ideas", "Three ideas to compare", [
     "**Hear ideas** plays two bars of each section with the keys lit up. A line under each idea says what makes it different. Ask for three more as often as you like. Nothing is saved until you choose one.",
-    "Every section arrives with chords, bass, a chord part and drums, ready to change. Tap the dice to rewrite one section or the whole song, and lock the sections you want to keep."]),
+    "Every section arrives with chords, bass, a chord part and drums, ready to change. Tap the dice to rewrite one section or the whole song, and lock the sections you want to keep.",
+    "**New in 2.2:** the dice and locks are in every song, also the ones you write yourself. Each roll becomes a new take, so the version you had stays."]),
   ("Try another chord in the song", "song-chord-wheel", "The chord wheel for a chord in a song", [
     "Once you have chosen an idea, you can change any chord in it. Double-tap one to open its wheel. The inner ring shows its closest neighbours on the [circle of fifths](circle-of-fifths.html), and the outer ring has other chords that could take its place.",
     ["The suggestions follow the section’s own key and the chord that comes next.",
@@ -194,13 +195,15 @@ PAGES = [
   ("Draw your own pattern", "pattern-editor", "Drawing a pattern on the step grid", [
     "Tap steps on a grid, with a row for each note of the chord. Tap again for an accent, or drag to hold a note. Start from a ready-made pattern if you like, and save yours for other chords."]),
   ("Bass and accompaniment", None, "", [
-    "The bass follows your chords, so it changes when they do. Choose root and fifth, walking, groove, octaves, arpeggio or melodic, ask for a new variation, or write your own in steps. **Suggest a layout** varies the parts from bar to bar to suit a verse, chorus or bridge."]),
+    "The bass follows your chords, so it changes when they do. Choose root and fifth, walking, groove, octaves, arpeggio or melodic, ask for a new variation, or write your own in steps. **Suggest a layout** varies the parts from bar to bar to suit a verse, chorus or bridge.",
+    "**New in 2.2:** tap **Bass** in the playback bar to give the whole song one bass sound and bassline, or hold it to turn the bass on or off. A section can still have its own. Sounds are on cards you can hear and star, and basslines show their notes."]),
   ("Breaks and drum fills", "breaks", "Adding a break at the end of a section", [
-    "Lead into the next section. The drums can drop out, the chords or the drums can play alone, or everyone can stop after one hit. Choose how long the break lasts, add a fill, and decide whether a crash opens the next part."]),
+    "Lead into the next section. The drums can drop out, the chords or the drums can play alone, or everyone can stop after one hit. Choose how long the break lasts, add a fill, and decide whether a crash opens the next part.",
+    "**New in 2.2:** tap **Add breaks for me** under a song’s last section to add breaks and fills between all its sections. Breaks you already have stay."]),
   ("Mix it", "mixer", "The mixer", [
     "Balance the volumes for the whole song or for one section. **Humanise** adds small changes in timing and touch, so playback sounds less mechanical."]),
   ("Try things without losing anything", "guide-checkpoints", "The song guide, pointing at checkpoints", [
-    {"Takes": "Keep up to three versions of a section, A, B and C, and switch between them while you listen.",
+    {"Takes": "Keep up to three versions of a section, A, B and C, and switch between them while you listen. **New in 2.2:** six versions, A to F, and the dice puts each roll in a new one.",
      "Checkpoints": "Save the song as it is, change anything you like, and go back later. The version you leave is saved too.",
      "Undo and redo": "They work while the song plays."}]),
  ]),
@@ -327,7 +330,9 @@ def picture(name, alt, lazy=True):
             f"<figcaption>{escape(alt)}</figcaption></figure>")
 
 
-COMING = '<p class="note">These pages show version 2.1, which is on its way to the App Store.</p>'
+# Shown on the pages that describe features of the next version. Empty the list once it is public.
+COMING = '<p class="note">Features marked New in 2.2 are on their way to the App Store.</p>'
+COMING_PAGES = ["songs", "song-ideas"]
 
 
 
@@ -335,8 +340,9 @@ def number(version):
     return [int(part) for part in version.split(".")]
 
 
-# The new features to show with a picture, for each version. The rest fold away.
+# The new features to show first, for each version, with a picture or None. The rest fold away.
 HIGHLIGHTS = {
+    "2.2": {"Dice and locks in every song": None, "One bass for the whole song": None, "Add breaks for me": None},
     "2.1": {"Chord Map": "chord-map", "Read and play along": "song-score", "Scale picker": "scale-picker",
             "Two Retro themes": "themes", "Breaks and fill-ins": "breaks", "Beat and tempo on every screen": "beat"},
     "2.0": {"28 more moods": "progressions", "Four multicolour themes": "circle-of-fifths", "Guides on each screen": "guide-explore"},
@@ -369,8 +375,8 @@ def releases():
         missing = pictures.keys() - {i["title"] for i in kinds["new"]}
         assert not missing, f"{version} has no new feature called {missing}"
         texts = {i["title"]: i["text"] for i in kinds["new"]}
-        cards = "".join(f'<li><a href="screens/{shot}.webp" aria-label="Enlarge: {escape(title)}"><img src="screens/{shot}.webp" width="1800" height="1350" alt="" loading="lazy"></a>'
-                        f"<h3>{text(title)}</h3><p>{text(texts[title])}</p></li>" for title, shot in pictures.items())
+        cards = "".join("<li>" + (f'<a href="screens/{shot}.webp" aria-label="Enlarge: {escape(title)}"><img src="screens/{shot}.webp" width="1800" height="1350" alt="" loading="lazy"></a>' if shot else "")
+                        + f"<h3>{text(title)}</h3><p>{text(texts[title])}</p></li>" for title, shot in pictures.items())
         more = [i for i in kinds["new"] if i["title"] not in pictures]
         folds = ""
         for items, one, many in ((more, "more new feature", "more new features"),
@@ -393,7 +399,7 @@ def main():
                f'<div class="intro"><h1>{escape(title)}</h1><p>{text(intro)}</p>']
         if paid:
             out.append(f'<p class="note">{PAID}</p>')
-        out.append(COMING + "</div>")
+        out.append((COMING if file in COMING_PAGES else "") + "</div>")
         shown = 0
         for heading, shot, alt, blocks in sections:
             body = "".join(block(b) for b in blocks)
@@ -412,7 +418,7 @@ def main():
                      f"<h2>{escape(title)}</h2><p>{escape(card)}</p></a>")
     intro = "What ezScales does, screen by screen. Choose a topic to see how it works."
     (HERE / "features.html").write_text(document("Features", intro,
-        f'<div class="intro"><h1>Features</h1><p>{intro}</p>{COMING}</div>\n<div class="cards">' + "\n".join(cards) + "</div>"))
+        f'<div class="intro"><h1>Features</h1><p>{intro}</p></div>\n<div class="cards">' + "\n".join(cards) + "</div>"))
     releases()
 
 
