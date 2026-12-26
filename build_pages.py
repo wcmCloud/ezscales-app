@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NOTES = HERE.parent / "ezScales/ezScales/Resources/ReleaseNotes.json"
-PUBLIC = "2.1"  # the newest version on the App Store
+PUBLIC = "2.2"  # the newest version on the App Store
 PAID = "After the 60 free days, this is part of the paid version: one payment, no subscription."
 
 # file, menu name, title, introduction, card text, paid?, sections
@@ -86,7 +86,8 @@ PAGES = [
   ("Rearrange it", "edit-progression", "Rearranging a progression", [
     "Move the chords into another order until the progression sounds right to you."]),
   ("Swap a chord and compare", "guide-progressions", "The Progressions guide, pointing at the chords", [
-    "Double-tap a chord to open its substitution wheel. Choose another chord, then play **Before**, **After** or both, together with the chords around it. Keep the change only if you like it."]),
+    "Double-tap a chord to open its substitution wheel. Choose another chord, then play **Before**, **After** or both, together with the chords around it. Keep the change only if you like it.",
+    "**New in 2.3:** the two are called A and B, and the one you are hearing lights up."]),
   ("Take it into a song", None, "", [
     "**Add to Song** puts the progression into a new or existing song. **Grow Song** writes a whole song around it. Both are part of [writing songs](song-ideas.html)."]),
  ]),
@@ -108,10 +109,16 @@ PAGES = [
  "Name a chord, find matching scales and build a progression.", True, [
   ("What am I playing?", "explore-starter", "A chord with its matching scales and suggestions", [
     "Tap keys on the screen to select them. Explore names the chord and its inversion. **Matching scales** lists the scales that contain your notes, and tapping one uses it in the whole app.",
-    "**Try next** suggests chords that follow well. Listen to each one, tap **Use** to add it, or tap **Shuffle** for others."]),
+    "**Try next** suggests chords that follow well. Listen to each one, tap **Use** to add it, or tap **Shuffle** for others.",
+    "**New in 2.3:** each suggestion says how it feels, such as Returns home or Builds anticipation, and plays after your last chords. Choose **Resolve**, **Build**, **Continue**, **Soften** or **Surprise** to steer them."]),
+  ("Start from anything", None, "", [
+    "**New in 2.3:** an empty progression offers four ways in: some notes, a melody, a feeling or a surprise. As your chords grow, **What next?** offers one step to try."]),
+  ("Compare two scales", None, "", [
+    "**New in 2.3:** hear your scale and a matching one as A and B, and see on the keyboard which notes they share. Try the new one before you use it in the whole app."]),
   ("Build a progression", "explore", "A progression in Explore", [
     "Add chords from the row of chords in your key, from a suggestion or from the keyboard. They play in the order you see them, and **Loop** repeats them.",
-    "Drag a chord by its three lines to move it. **Undo** takes back each change."]),
+    "Drag a chord by its three lines to move it. **Undo** takes back each change.",
+    "**New in 2.3:** show the tension curve to see where the progression feels settled or restless. Or turn on **Listen to MIDI** and play the chords in from a MIDI keyboard."]),
   ("Shape each chord", "guide-explore", "The Explore guide, pointing at a chord", [
     "Tap a chord in your progression to hear it and open its menu:",
     {"Inversion and octave": "Choose the lowest note, and how high the chord sits.",
@@ -130,7 +137,10 @@ PAGES = [
     "Tap **Harmonise**, then **Record**. After four clicks, play your melody one note at a time. ezScales suggests chords for each part and shows how much of the melody each chord contains. Swap any of them, then add the result to your progression.",
     "Turn the click off to play freely."]),
   ("Send it to a song", "explore-add-to-song", "Adding a progression to a song", [
-    "**Add to Song** carries the chords and their lengths into a new or existing song. **Grow Song** uses them as the start of a whole song. See [ideas for songs](song-ideas.html)."]),
+    "**Add to Song** carries the chords and their lengths into a new or existing song. **Grow Song** uses them as the start of a whole song. See [ideas for songs](song-ideas.html).",
+    "**New in 2.3:** both are in **Create Song**, where you can also start a verse with your chords. Listen before you choose."]),
+  ("Keep it for later", None, "", [
+    "**New in 2.3:** **Save Idea** keeps a progression in **My Ideas**, with its sound and rhythm. Give it a name, colour and mood, combine it with others, or drag it into a song."]),
  ]),
 ("song-ideas", "Song ideas", "Start a song",
  "An empty page is the hardest part. ezScales gives you three ways to start: a map of chords, a sketch from a mood, or a progression you already like.",
@@ -154,7 +164,7 @@ PAGES = [
   ("Compare three ideas", "song-ideas", "Three ideas to compare", [
     "**Hear ideas** plays two bars of each section with the keys lit up. A line under each idea says what makes it different. Ask for three more as often as you like. Nothing is saved until you choose one.",
     "Every section arrives with chords, bass, a chord part and drums, ready to change. Tap the dice to rewrite one section or the whole song, and lock the sections you want to keep.",
-    "**New in 2.2:** the dice and locks are in every song, also the ones you write yourself. Each roll becomes a new take, so the version you had stays."]),
+    "The dice and locks are in every song, also the ones you write yourself. Each roll becomes a new take, so the version you had stays."]),
   ("Try another chord in the song", "song-chord-wheel", "The chord wheel for a chord in a song", [
     "Once you have chosen an idea, you can change any chord in it. Double-tap one to open its wheel. The inner ring shows its closest neighbours on the [circle of fifths](circle-of-fifths.html), and the outer ring has other chords that could take its place.",
     ["The suggestions follow the section’s own key and the chord that comes next.",
@@ -162,7 +172,10 @@ PAGES = [
      "Play **Before** and **After** to compare the two, then tap **Apply** if you like the change."]]),
   ("Grow a song from your own chords", None, "", [
     "**Grow Song**, in Progressions and Explore, starts from your progression. Choose the section that plays it, a mood and a shape, and the other sections are written from its chords. Use the Chord Map to pick chords for a certain section, such as the bridge.",
-    "If you gave your chords patterns in Explore, they come along, and the intro and outro echo them."]),
+    "If you gave your chords patterns in Explore, they come along, and the intro and outro echo them.",
+    "**New in 2.3:** in Explore, Grow Song is **Build around my chords** in **Create Song**."]),
+  ("Build a chorus from your verse", None, "", [
+    "**New in 2.3:** make a chorus, bridge, pre-chorus, intro or outro from a section you have. Choose **Familiar**, **Uplifting** or **Contrasting**, and hear it straight after the verse."]),
  ]),
 ("songs", "My Songs", "Arrange a song",
  "My Songs is where chords become a song. Build it from verses, choruses and bridges, and give each one its own sound.",
@@ -196,14 +209,23 @@ PAGES = [
     "Tap steps on a grid, with a row for each note of the chord. Tap again for an accent, or drag to hold a note. Start from a ready-made pattern if you like, and save yours for other chords."]),
   ("Bass and accompaniment", None, "", [
     "The bass follows your chords, so it changes when they do. Choose root and fifth, walking, groove, octaves, arpeggio or melodic, ask for a new variation, or write your own in steps. **Suggest a layout** varies the parts from bar to bar to suit a verse, chorus or bridge.",
-    "**New in 2.2:** tap **Bass** in the playback bar to give the whole song one bass sound and bassline, or hold it to turn the bass on or off. A section can still have its own. Sounds are on cards you can hear and star, and basslines show their notes."]),
+    "Tap **Bass** in the playback bar to give the whole song one bass sound and bassline, or hold it to turn the bass on or off. A section can still have its own. Sounds are on cards you can hear and star, and basslines show their notes."]),
   ("Breaks and drum fills", "breaks", "Adding a break at the end of a section", [
     "Lead into the next section. The drums can drop out, the chords or the drums can play alone, or everyone can stop after one hit. Choose how long the break lasts, add a fill, and decide whether a crash opens the next part.",
-    "**New in 2.2:** tap **Add breaks for me** under a song’s last section to add breaks and fills between all its sections. Breaks you already have stay."]),
+    "Tap **Add breaks for me** under a song’s last section to add breaks and fills between all its sections. Breaks you already have stay."]),
+  ("Record a melody", None, "", [
+    "**New in 2.3:** record a tune over a section’s chords after a count-in. Change its notes and timing, keep other takes, mute it, or try new chords under it."]),
+  ("Shape the whole song", None, "", [
+    "**New in 2.3:** work on the song as a whole. You hear the energy, transitions and suggestions before you keep them:",
+    {"Song structure": "See every section by its length. Move, repeat or duplicate them, or turn a verse and chorus into one of five arrangements.",
+     "Song energy": "Drag a curve to make sections calmer or busier, and lock the parts you want to keep.",
+     "Transitions": "Lead into the next section with a drum fill, a silence, a rising arpeggio, a build-up and more.",
+     "Review Song": "Suggestions for repeats, contrast, key changes and endings."},
+    "If you want fewer buttons, choose **Simple** in **Song tools**."]),
   ("Mix it", "mixer", "The mixer", [
     "Balance the volumes for the whole song or for one section. **Humanise** adds small changes in timing and touch, so playback sounds less mechanical."]),
   ("Try things without losing anything", "guide-checkpoints", "The song guide, pointing at checkpoints", [
-    {"Takes": "Keep up to three versions of a section, A, B and C, and switch between them while you listen. **New in 2.2:** six versions, A to F, and the dice puts each roll in a new one.",
+    {"Takes": "Keep up to six versions of a section, A to F, and switch between them while you listen. The dice puts each roll in a new one.",
      "Checkpoints": "Save the song as it is, change anything you like, and go back later. The version you leave is saved too.",
      "Undo and redo": "They work while the song plays."}]),
  ]),
@@ -331,8 +353,8 @@ def picture(name, alt, lazy=True):
 
 
 # Shown on the pages that describe features of the next version. Empty the list once it is public.
-COMING = '<p class="note">Features marked New in 2.2 are on their way to the App Store.</p>'
-COMING_PAGES = ["songs", "song-ideas"]
+COMING = '<p class="note">Features marked New in 2.3 are on their way to the App Store.</p>'
+COMING_PAGES = ["explore", "songs", "song-ideas", "progressions"]
 
 
 
@@ -342,6 +364,8 @@ def number(version):
 
 # The new features to show first, for each version, with a picture or None. The rest fold away.
 HIGHLIGHTS = {
+    "2.3": {"Four ways to start in Explore": None, "My Ideas": None, "Melodies in your songs": None,
+            "A chorus from your verse": None, "Draw the energy": None, "Transitions between sections": None},
     "2.2": {"Dice and locks in every song": None, "One bass for the whole song": None, "Add breaks for me": None},
     "2.1": {"Chord Map": "chord-map", "Read and play along": "song-score", "Scale picker": "scale-picker",
             "Two Retro themes": "themes", "Breaks and fill-ins": "breaks", "Beat and tempo on every screen": "beat"},
@@ -367,9 +391,10 @@ def releases():
         if number(version) > number(PUBLIC):
             when = '<span class="badge soon">On its way to the App Store</span>'
         else:
-            day = date.fromisoformat(release["date"])
-            latest = '<span class="badge">On the App Store</span>' if version == PUBLIC else ""
-            when = f'{latest}<time datetime="{day}">{day.day} {day:%B %Y}</time>'
+            when = '<span class="badge">On the App Store</span>' if version == PUBLIC else ""
+            if release["date"]:  # empty until the public date is in ReleaseNotes.json
+                day = date.fromisoformat(release["date"])
+                when += f'<time datetime="{day}">{day.day} {day:%B %Y}</time>'
         kinds = {k: [i for i in release["items"] if i["kind"] == k] for k in ("new", "improved", "fixed")}
         pictures = HIGHLIGHTS.get(version, {})
         missing = pictures.keys() - {i["title"] for i in kinds["new"]}
