@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NOTES = HERE.parent / "ezScales/ezScales/Resources/ReleaseNotes.json"
-PUBLIC = "2.3"  # the newest version on the App Store
+PUBLIC = "2.3.1"  # the newest version on the App Store
 PAID = "After the 60 free days, this is part of the paid version: one payment, no subscription."
 
 # file, menu name, title, introduction, card text, paid?, sections
@@ -150,7 +150,7 @@ PAGES = [
     ["Drag a bubble to **Your chords**, or tap it and tap **Add**.",
      "Slide across several bubbles to hear them as a path, then keep the whole path.",
      "Put the chords in your section, or tap **Grow the rest** to have the other sections written too."],
-    "**New in 2.3.1:** the map is part of **Add chords**. Chords go straight into your section, and you see where each one will land before you add it."]),
+    "The map is part of **Add chords**. Chords go straight into your section, and you see where each one will land before you add it."]),
   ("Look for a richer chord", "guide-chord-map", "The Chord Map guide", [
     "Touch and hold a bubble to open variations of that chord, and hear each one before you keep it."]),
   ("Sketch a song from a mood", "song-sketch", "Choosing a mood and a shape", [
@@ -196,7 +196,7 @@ PAGES = [
      "Copy only the sound of a section to others: the instrument, beat, bass, pattern or volumes.",
      "Add another take of the section to try a different version."]]),
   ("Add any chord", None, "", [
-    "**New in 2.3.1:** tap **Add chords** in a section for one window with every way to find a chord. Hear it, see where it goes, and add as many as you like without leaving.",
+    "Tap **Add chords** in a section for one window with every way to find a chord. Hear it, see where it goes, and add as many as you like without leaving.",
     {"Chords": "The ones already in your song, just as you voiced them, and more from the section’s key.",
      "Build": "Any root, chord type and bass note, or the notes you pick yourself.",
      "Map": "The [Chord Map](song-ideas.html), with your section’s chords above it.",
@@ -214,6 +214,16 @@ PAGES = [
     "Many patterns let you change the speed, range and length. **Probability** plays the lighter notes only some of the time, so a loop keeps changing a little."]),
   ("Draw your own pattern", "pattern-editor", "Drawing a pattern on the step grid", [
     "Tap steps on a grid, with a row for each note of the chord. Tap again for an accent, or drag to hold a note. Start from a ready-made pattern if you like, and save yours for other chords."]),
+  ("Shape a chord’s sound", None, "", [
+    "**New in 2.3.2:** open a chord’s pattern and tap **Sound**. Change it while the preview plays:",
+    {"Instrument": "Any of the 265 sounds, for this chord alone.",
+     "Filter": "Make the sound darker or brighter.",
+     "Reverb, Delay and Drive": "Space, echoes and grit for one chord.",
+     "Modulation": "Sweep the filter in time with your song, and set how quickly the chord fades in and out.",
+     "Automation": "Give single steps of a pattern you draw their own filter settings.",
+     "Presets": "Save a sound and use it on other chords."}]),
+  ("Transpose a song", None, "", [
+    "**New in 2.3.2:** move the whole song up or down to another key, or by an octave, and hear it before you apply it. A single section can move by an octave too."]),
   ("Bass and accompaniment", None, "", [
     "The bass follows your chords, so it changes when they do. Choose root and fifth, walking, groove, octaves, arpeggio or melodic, ask for a new variation, or write your own in steps. **Suggest a layout** varies the parts from bar to bar to suit a verse, chorus or bridge.",
     "Tap **Bass** in the playback bar to give the whole song one bass sound and bassline, or hold it to turn the bass on or off. A section can still have its own. Sounds are on cards you can hear and star, and basslines show their notes."]),
@@ -360,8 +370,8 @@ def picture(name, alt, lazy=True):
 
 
 # Shown on the pages that describe features of the next version. Empty the list once it is public.
-COMING = '<p class="note">Features marked New in 2.3.1 are on their way to the App Store.</p>'
-COMING_PAGES = ["songs", "song-ideas"]
+COMING = '<p class="note">Features marked New in 2.3.2 are on their way to the App Store.</p>'
+COMING_PAGES = ["songs"]
 
 
 
@@ -371,6 +381,7 @@ def number(version):
 
 # The new features to show first, for each version, with a picture or None. The rest fold away.
 HIGHLIGHTS = {
+    "2.3.2": {"A sound for each chord": None, "Transpose a song": None, "Sounds that move": None},
     "2.3.1": {"One place for chords": None, "Any chord you like": None, "Reuse chords from your song": None},
     "2.3": {"Four ways to start in Explore": None, "My Ideas": None, "Melodies in your songs": None,
             "A chorus from your verse": None, "Draw the energy": None, "Transitions between sections": None},
