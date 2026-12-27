@@ -214,15 +214,18 @@ PAGES = [
     "Many patterns let you change the speed, range and length. **Probability** plays the lighter notes only some of the time, so a loop keeps changing a little."]),
   ("Draw your own pattern", "pattern-editor", "Drawing a pattern on the step grid", [
     "Tap steps on a grid, with a row for each note of the chord. Tap again for an accent, or drag to hold a note. Start from a ready-made pattern if you like, and save yours for other chords."]),
-  ("Shape a chord’s sound", None, "", [
+  ("Shape a chord’s sound", "chord-sound", "The sound of one chord, with a filter and effects", [
     "**New in 2.3.2:** open a chord’s pattern and tap **Sound**. Change it while the preview plays:",
     {"Instrument": "Any of the 265 sounds, for this chord alone.",
      "Filter": "Make the sound darker or brighter.",
-     "Reverb, Delay and Drive": "Space, echoes and grit for one chord.",
-     "Modulation": "Sweep the filter in time with your song, and set how quickly the chord fades in and out.",
-     "Automation": "Give single steps of a pattern you draw their own filter settings.",
-     "Presets": "Save a sound and use it on other chords."}]),
-  ("Transpose a song", None, "", [
+     "Reverb, Delay and Drive": "Space, echoes and grit for one chord."}]),
+  ("Save the sounds you make", "sound-presets", "Sound presets", [
+    "**New in 2.3.2:** tap **Presets** to keep an instrument with its effects under a name of your own, then use it on other chords."]),
+  ("Make a sound move", "chord-modulation", "Modulation for one chord", [
+    "**New in 2.3.2:** **Modulation** sweeps the filter in time with your song, or opens it with each strike. You can also set how quickly the chord fades in and out."]),
+  ("Automate it step by step", "pattern-automation", "Filter settings for each step of a pattern", [
+    "**New in 2.3.2:** in a pattern you draw, switch to **Automation** and give any step its own filter settings. Steps you don’t mark keep the chord’s sound."]),
+  ("Transpose a song", "transpose-song", "Moving a song from C major to D major", [
     "**New in 2.3.2:** move the whole song up or down to another key, or by an octave, and hear it before you apply it. A single section can move by an octave too."]),
   ("Bass and accompaniment", None, "", [
     "The bass follows your chords, so it changes when they do. Choose root and fifth, walking, groove, octaves, arpeggio or melodic, ask for a new variation, or write your own in steps. **Suggest a layout** varies the parts from bar to bar to suit a verse, chorus or bridge.",
@@ -381,7 +384,8 @@ def number(version):
 
 # The new features to show first, for each version, with a picture or None. The rest fold away.
 HIGHLIGHTS = {
-    "2.3.2": {"A sound for each chord": None, "Transpose a song": None, "Sounds that move": None},
+    "2.3.2": {"A sound for each chord": "chord-sound", "Save the sounds you make": "sound-presets", "Sounds that move": "chord-modulation",
+              "Change the sound step by step": "pattern-automation", "Transpose a song": "transpose-song"},
     "2.3.1": {"One place for chords": None, "Any chord you like": None, "Reuse chords from your song": None},
     "2.3": {"Four ways to start in Explore": None, "My Ideas": None, "Melodies in your songs": None,
             "A chorus from your verse": None, "Draw the energy": None, "Transitions between sections": None},
