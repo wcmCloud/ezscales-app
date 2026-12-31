@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NOTES = HERE.parent / "ezScales/ezScales/Resources/ReleaseNotes.json"
-PUBLIC = "2.3.1"  # the newest version on the App Store
+PUBLIC = "2.3.2"  # the newest version on the App Store
 PAID = "After the 60 free days, this is part of the paid version: one payment, no subscription."
 
 # file, menu name, title, introduction, card text, paid?, sections
@@ -215,18 +215,18 @@ PAGES = [
   ("Draw your own pattern", "pattern-editor", "Drawing a pattern on the step grid", [
     "Tap steps on a grid, with a row for each note of the chord. Tap again for an accent, or drag to hold a note. Start from a ready-made pattern if you like, and save yours for other chords."]),
   ("Shape a chord’s sound", "chord-sound", "The sound of one chord, with a filter and effects", [
-    "**New in 2.3.2:** open a chord’s pattern and tap **Sound**. Change it while the preview plays:",
+    "Open a chord’s pattern and tap **Sound**. Change it while the preview plays:",
     {"Instrument": "Any of the 265 sounds, for this chord alone.",
      "Filter": "Make the sound darker or brighter.",
      "Reverb, Delay and Drive": "Space, echoes and grit for one chord."}]),
   ("Save the sounds you make", "sound-presets", "Sound presets", [
-    "**New in 2.3.2:** tap **Presets** to keep an instrument with its effects under a name of your own, then use it on other chords."]),
+    "Tap **Presets** to keep an instrument with its effects under a name of your own, then use it on other chords."]),
   ("Make a sound move", "chord-modulation", "Modulation for one chord", [
-    "**New in 2.3.2:** **Modulation** sweeps the filter in time with your song, or opens it with each strike. You can also set how quickly the chord fades in and out."]),
+    "**Modulation** sweeps the filter in time with your song, or opens it with each strike. You can also set how quickly the chord fades in and out."]),
   ("Automate it step by step", "pattern-automation", "Filter settings for each step of a pattern", [
-    "**New in 2.3.2:** in a pattern you draw, switch to **Automation** and give any step its own filter settings. Steps you don’t mark keep the chord’s sound."]),
+    "In a pattern you draw, switch to **Automation** and give any step its own filter settings. Steps you don’t mark keep the chord’s sound."]),
   ("Transpose a song", "transpose-song", "Moving a song from C major to D major", [
-    "**New in 2.3.2:** move the whole song up or down to another key, or by an octave, and hear it before you apply it. A single section can move by an octave too."]),
+    "Move the whole song up or down to another key, or by an octave, and hear it before you apply it. A single section can move by an octave too."]),
   ("Bass and accompaniment", None, "", [
     "The bass follows your chords, so it changes when they do. Choose root and fifth, walking, groove, octaves, arpeggio or melodic, ask for a new variation, or write your own in steps. **Suggest a layout** varies the parts from bar to bar to suit a verse, chorus or bridge.",
     "Tap **Bass** in the playback bar to give the whole song one bass sound and bassline, or hold it to turn the bass on or off. A section can still have its own. Sounds are on cards you can hear and star, and basslines show their notes."]),
@@ -373,8 +373,8 @@ def picture(name, alt, lazy=True):
 
 
 # Shown on the pages that describe features of the next version. Empty the list once it is public.
-COMING = '<p class="note">Features marked New in 2.3.2 are on their way to the App Store.</p>'
-COMING_PAGES = ["songs"]
+COMING = '<p class="note">Features marked New in 2.3.3 are on their way to the App Store.</p>'
+COMING_PAGES = []
 
 
 
