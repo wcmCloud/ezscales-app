@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NOTES = HERE.parent / "ezScales/ezScales/Resources/ReleaseNotes.json"
-PUBLIC = "2.3.2"  # the newest version on the App Store
+PUBLIC = "2.3.3"  # the newest version on the App Store
 PAID = "After the 60 free days, this is part of the paid version: one payment, no subscription."
 
 # file, menu name, title, introduction, card text, paid?, sections
@@ -373,7 +373,7 @@ def picture(name, alt, lazy=True):
 
 
 # Shown on the pages that describe features of the next version. Empty the list once it is public.
-COMING = '<p class="note">Features marked New in 2.3.3 are on their way to the App Store.</p>'
+COMING = '<p class="note">Features marked New in 2.3.4 are on their way to the App Store.</p>'
 COMING_PAGES = []
 
 
